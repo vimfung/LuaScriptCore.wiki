@@ -81,3 +81,52 @@ LSCValue *value = [self.context callMethodWithName:@"add"
                                                      [LSCValue integerValue:24]]];
 NSLog(@"result = %@", [value toNumber]);
 ```
+
+## 模块化扩展
+
+LSCContext所定义的方法都是全局的，有时候需要对一系列的方法进行一个包装，希望这些方法都归类在某个模块下，一来方便根据模块来划分方法的功能，二来可以避免名称的冲突。因此，可以使用LSCModule来对Lua的功能进行扩展。需要根据下面步骤实现：
+
+1. 新声明一个类继承于LSCModule类（必须继承于LSCModule类，否则会抛出异常）
+2. 在创建的类中定义需要的方法（声明方法完全跟Objective-C的方法一样，但需要注意的是**结构体**是无法作为参数或者返回值与Lua进行交互）
+3. 调用LSContext的registerModuleWithClass方法将定义的类型传入即完成功能模块的扩展。
+
+下面例子定义了一个日志模块，如：
+
+**在Objective-C代码中定义LSCModule的子类**
+
+```
+/**
+ *  日志模块
+ */
+@interface LogModule : LSCModule
+
+/**
+ *  写入日志
+ *
+ *  @param message 日志信息
+ */
+- (void)writeLog:(NSString *)message;
+
+@end
+
+@implementation LogModule
+
+- (void)writeLog:(NSString *)message
+{
+    NSLog(@"** message = %@", message);
+}
+
+@end
+```
+
+**注册模块**
+
+```
+[self.context registerModuleWithClass:[LogModule class]];
+```
+
+**在Lua代码中调用**
+
+```
+LogModule.writeLog('Hello Lua Module!');
+```
