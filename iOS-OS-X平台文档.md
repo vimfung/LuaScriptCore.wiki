@@ -87,7 +87,7 @@ NSLog(@"result = %@", [value toNumber]);
 LSCContext所定义的方法都是全局的，有时候需要对一系列的方法进行一个包装，希望这些方法都归类在某个模块下，一来方便根据模块来划分方法的功能，二来可以避免名称的冲突。因此，可以使用LSCModule来对Lua的功能进行扩展。需要根据下面步骤实现：
 
 1. 新声明一个类继承于LSCModule类（必须继承于LSCModule类，否则会抛出异常）
-2. 在创建的类中定义需要的方法（声明方法完全跟Objective-C的方法一样，但需要注意的是**结构体**是无法作为参数或者返回值与Lua进行交互）
+2. 在创建的类中定义需要的方法，声明方法完全跟Objective-C的方法一样（对于不想导出到Lua的方法可以在定义是使用下划线“_”开头），但需要注意的是**结构体**是无法作为参数或者返回值与Lua进行交互。
 3. 调用LSContext的registerModuleWithClass方法将定义的类型传入即完成功能模块的扩展。
 
 下面例子定义了一个日志模块，如：
@@ -130,3 +130,36 @@ LSCContext所定义的方法都是全局的，有时候需要对一系列的方�
 ```
 LogModule.writeLog('Hello Lua Module!');
 ```
+
+## 让Lua面向对象
+
+Lua中没有明确的面向对象特性，LuaScriptCore提供了一个面向对象的扩展，Lua可以简单地封装类型，并且进行类型实例的使用。首先需要先注册面向对象的模块类LSCObjectClass（如果原生层有继承于LSCObjectClass类的子类需要注册时，该步骤可省略），如：
+
+```
+[self.context registerModuleWithClass:[LSCObjectClass class]];
+```
+
+注册成功后，可以直接在Lua中定义类型，如：
+
+```
+MyClass = Object:subclass({property1=value,property2=value});
+local instance = MyClass:create();
+print (instance.property1);
+```
+
+对于Lua的类定义有如下设定：
+
+> 1. 所有类型的根类是Object，这个注册LSCObjectClass后会有这个类的定义.
+> 2. 必须使用subclass方法来进行子类化，可以带有一个参数，参数类型为table，可以设置一些初始化的属性值。
+> 3. 必须使用类型的create方法进行类对象的实例化。
+> 4. 调用对象属性时可以使用.语法，但是调用对象方法是必须使用:语法。
+> 5. 每个类中都有一个叫super的属性来指代其父类型。
+> 6. 需要调用父类方法时，请使用"类型.super:method"方式进行调用，如：`MyClass.super:test();`。
+> 7. 当类实例对象销毁时会触发destory方法，可以在该方法中进行一些内存释放工作。
+
+如果需要让原生类直接映射到Lua中，按照下面步骤实现：
+
+1. 定义一个新的类集成于LSCObjectClass类。
+2. 定义新类型的属性和方法（**注：原生类中的属性会转换为Lua类中的setXXX和XXX方法**），对于不想导出到Lua中的方法或属性可以在声明时使用下划线“_”开头。
+3. 调用LSContext的registerModuleWithClass方法将定义的类型传入即完成Lua类的声明。导入时可以直接导入子类，LSContext会检测是否有导入根类型。
+
