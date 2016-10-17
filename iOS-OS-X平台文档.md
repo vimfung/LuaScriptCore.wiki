@@ -159,7 +159,7 @@ print (instance.property1);
 
 如果需要让原生类直接映射到Lua中，按照下面步骤实现：
 
-1. 定义一个新的类集成于LSCObjectClass类。
+1. 定义一个新的类继承于LSCObjectClass类。
 2. 定义新类型的属性和方法（**注：原生类中的属性会转换为Lua类中的setXXX和XXX方法**），对于不想导出到Lua中的方法或属性可以在声明时使用下划线“_”开头。
 3. 调用LSContext的registerModuleWithClass方法将定义的类型传入即完成Lua类的声明。导入时可以直接导入子类，LSContext会检测是否有导入根类型。
 
