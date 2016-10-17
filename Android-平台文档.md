@@ -1,7 +1,8 @@
 # 集成说明
 
 1. 下载源码到本地
-2. 打开Release目录，将Android目录的所有内容拷贝到项目的libs目录中。
+2. 打开Release目录，将Android目录中的LuaScriptCore.jar文件拷贝到项目的libs目录中，其他的子目录（如：arm64-v8a、armeabi等）拷贝到jniLibs目录中。
+3. 在Android Studio中选中刚添加的LuaScriptCore.jar，右键弹出菜单选择"Add As Library..."。
 3. 打开主模块的build.gradle配置文件，设置jniLibs.srcDirs属性，如下：
 
     ```
