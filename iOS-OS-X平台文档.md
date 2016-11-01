@@ -142,7 +142,7 @@ Lua中没有明确的面向对象特性，LuaScriptCore提供了一个面向对�
 注册成功后，可以直接在Lua中定义类型，如：
 
 ```
-MyClass = Object:subclass("MyClass");
+Object.subclass("MyClass");
 
 -- 重写类型的初始化方法
 function MyClass:init ()
