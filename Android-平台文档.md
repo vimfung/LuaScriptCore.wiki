@@ -201,6 +201,11 @@ public class Person extends LuaObjectClass
     {
         Log.v("luascriptcore", String.format("%s walk", name));
     }
+    
+    public static void printPersonName (Person person)
+    {
+        NSLog(@"Person name = %@", person.name);
+    }
 
     public Person(LuaContext context)
     {
