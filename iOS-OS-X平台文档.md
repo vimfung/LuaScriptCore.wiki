@@ -156,7 +156,8 @@ local instance = MyClass.create();
 print (instance.property);
 ```
 
-上述代码的subclass就是子类化对象方法，其接收一个类型名称参数。调用后方法会返回一个类型。该类型拥有Object的所有特性。
+上述代码的subclass就是子类化对象方法，其接收一个类型名称参数，调用后会创建一个对应名称的类型。该类型拥有Object的所有特性。
+
 对于Lua的类定义有如下设定：
 
 > 1. 所有类型的根类是Object，这个注册LSCObjectClass后会有这个类的定义.
