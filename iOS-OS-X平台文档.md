@@ -202,7 +202,7 @@ print (instance.property);
 
 + (void)printPersonName:(LSCTPerson *)person
 {
-    NSLog(@"Person name = %@", self.name);
+    NSLog(@"Person name = %@", person.name);
 }
 
 - (void)speak
