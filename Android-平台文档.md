@@ -102,8 +102,8 @@ Log.v("luaScriptCore", String.format("%d", retValue.toInteger()));
 
 LuaContext所定义的方法都是全局的，有时候需要对一系列的方法进行一个包装，希望这些方法都归类在某个模块下，一来方便根据模块来划分方法的功能，二来可以避免名称的冲突。因此，可以使用LuaModule来对Lua的功能进行扩展。需要根据下面步骤实现：
 
-1. 新声明一个类继承于LuaModule类（必须继承于LuaModule类，否则无法正常注册模块）
-2. 在创建的类中定义需要的方法，声明方法完全跟Java声明方法一样（对于不想导出到Lua的方法可以在设置为非public访问权限），但需要注意的是**类**是无法作为参数或者返回值与Lua进行交互。
+1. 新声明一个模块类继承于LuaModule类（必须继承于LuaModule类，否则无法进行模块注册）
+2. 在创建的模块类中定义需要导出到lua的类方法(即static修饰的方法)，声明方法完全跟Java声明方法一样（对于不想导出到Lua的方法可以在设置为非public访问权限或者以下划线“_”开头）。
 3. 调用LuaContext的registerModule方法将定义的类型传入即完成功能模块的扩展。
 
 下面例子定义了一个日志模块，如：
@@ -122,7 +122,7 @@ public class LogModule extends LuaModule
         return "1.0.0";
     }
 
-    public void writeLog(String message)
+    public static void writeLog(String message)
     {
         Log.v("luascriptcore", message);
     }
@@ -152,23 +152,75 @@ luaContext.registerModule(LuaObjectClass.class);
 注册成功后，可以直接在Lua中定义类型，如：
 
 ```
-MyClass = Object:subclass({property1=value,property2=value});
-local instance = MyClass:create();
-print (instance.property1);
+Object.subclass("MyClass");
+
+-- 重写类型的初始化方法
+function MyClass:init ()
+    print("MyClass instance initialize...");
+end
+
+-- 定义类型属性
+MyClass.property = 0;
+
+local instance = MyClass.create();
+print (instance.property);
 ```
+
+上述代码的subclass就是子类化对象方法，其接收一个类型名称参数，调用后会创建一个对应名称的类型。该类型拥有Object的所有特性。
 
 对于Lua的类定义有如下设定：
 
 > 1. 所有类型的根类是Object，这个注册LuaObjectClass后会有这个类的定义.
-> 2. 必须使用subclass方法来进行子类化，可以带有一个参数，参数类型为table，可以设置一些初始化的属性值。
+> 2. 必须使用subclass方法来进行子类化，必须传入一个有效并且不重复的类型名称参数。
 > 3. 必须使用类型的create方法进行类对象的实例化。
-> 4. 调用对象属性时可以使用.语法，但是调用对象方法是必须使用:语法。
+> 4. 类型中的方法（即类方法）都以.号进行调用，类实例中的方法都以:号进行调用。类型和实例的属性都以.号进行访问。
 > 5. 每个类中都有一个叫super的属性来指代其父类型。
 > 6. 需要调用父类方法时，请使用"类型.super:method"方式进行调用，如：`MyClass.super:test();`。
-> 7. 当类实例对象销毁时会触发destory方法，可以在该方法中进行一些内存释放工作。
+> 7. 当类实例对象初始化时会触发init方法，销毁时会触发destroy方法，可以通过重写这些方法来进行一些额外的工作。
 
 如果需要让原生类直接映射到Lua中，按照下面步骤实现：
 
 1. 定义一个新的类继承于LuaObjectClass类。
-2. 定义新类型的属性和方法（**注：原生类中的public访问权限的属性会转换为Lua类中的setXXX和XXX方法**），对于不想导出到Lua中的方法或属性可以在声明时使用非public访问权限。
-3. 调用LuaContext的registerModule方法将定义的类型传入即完成Lua类的声明。导入时可以直接导入子类，LuaContext会检测是否有导入根类型。
+2. 定义新类型的属性和方法（**注：原生类中的public访问权限的属性会转换为Lua类中的setXXX和XXX方法**），对于不想导出到Lua中的方法或属性可以在声明时使用非public访问权限或以下划线"_"开头。
+3. 定义类的类方法会导出给类型，定义实例方法会导出给类型的实例
+4. 调用LuaContext的registerModule方法将定义的类型传入即完成Lua类的声明。导入时可以直接导入子类，LuaContext会检测是否有导入根类型。
+
+如在Java中有如下类型定义：
+
+```
+public class Person extends LuaObjectClass
+{
+    public String name;
+
+    public void speak()
+    {
+        Log.v("luascriptcore", String.format("%s speak", name));
+    }
+
+    public void walk()
+    {
+        Log.v("luascriptcore", String.format("%s walk", name));
+    }
+
+    public Person(LuaContext context)
+    {
+        super(context);
+    };
+}
+```
+
+然后对该类型进行注册：
+
+```
+_luaContext.registerModule(Person.class);
+```
+
+注册成功后，在lua中即可使用该类型：
+
+```
+local person = Person.create();
+person:setName("vimfung");
+person:walk();
+person:speak();
+Person.printPersonName(person);
+```
