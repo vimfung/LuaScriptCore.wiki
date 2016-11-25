@@ -54,8 +54,8 @@ LuaContext.currentContext.evalScript ("print('Hello World');");
 ```
 LuaContext.currentContext.registerMethod("getDeviceInfo", (arguments) => {
         Dictionary<string, LuaValue> info = new Dictionary<string, LuaValue>();
-	info.Add("productName", new LuaValue(Application.productName));
-	return new LuaValue(info);
+        info.Add("productName", new LuaValue(Application.productName));
+        return new LuaValue(info);
 });
 ```
 
@@ -83,6 +83,6 @@ end
 
 ```
 LuaValue retValue = LuaContext.currentContext.callMethod ("add", 
-                            new List<LuaValue> (){ new LuaValue (1000), new LuaValue (24)});
+                    new List<LuaValue> (){ new LuaValue (1000), new LuaValue (24)});
 Debug.Log (string.Format ("result = {0}", retValue.toNumber ()));
 ```
