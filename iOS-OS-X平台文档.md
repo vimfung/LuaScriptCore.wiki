@@ -318,6 +318,12 @@ class LSCTPerson: LSCObjectClass
 }
 ```
 
+然后对该类型进行注册：
+
+```
+_context.registerModule(moduleClass: LSCTPerson.self);
+```
+
 注册成功后，在lua中即可使用该类型：
 
 ```
