@@ -99,6 +99,7 @@ LuaContext所定义的方法都是全局的，有时候需要对一系列的方�
 
 **在C#代码中定义LuaModule的子类**
 
+```
 public class LogModule : LuaModule
 {
 	public static void writeLog(String message)
