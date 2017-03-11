@@ -1,5 +1,11 @@
 # 集成说明
 
+## 从jcenter或者Maven Central中集成
+
+打开项目的Gradle文件，在`dependencies`中增加一行`compile 'com.github.vimfung.luascriptcore:luascriptcore:1.3.0'`即可正常使用LuaScriptCore。
+
+## 手动集成
+
 1. 下载源码到本地
 2. 打开Release目录，将Android目录中的LuaScriptCore.jar文件拷贝到项目的libs目录中，其他的子目录（如：arm64-v8a、armeabi等）拷贝到jniLibs目录中。
 3. 在Android Studio中选中刚添加的LuaScriptCore.jar，右键弹出菜单选择"Add As Library..."。
@@ -22,7 +28,7 @@
 
 4. 成功编译后则可以正常使用LuaScriptCore了。
 
-### 关于重新编译的问题
+## 关于重新编译的问题
 
 1. 打开Android Studio，然后导入Source/Android/目录下的项目。
 2. Command + F9 重新编译目录。
