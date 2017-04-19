@@ -2,7 +2,7 @@
 
 ## 从jcenter或者Maven Central中集成
 
-打开项目的Gradle文件，在`dependencies`中增加一行`compile 'com.github.vimfung.luascriptcore:luascriptcore:1.3.0'`即可正常使用LuaScriptCore。
+打开项目的Gradle文件，在`dependencies`中增加一行`compile 'com.github.vimfung.luascriptcore:luascriptcore:1.3.1'`即可正常使用LuaScriptCore。
 
 ## 手动集成
 
@@ -235,3 +235,63 @@ person:walk();
 person:speak();
 Person.printPersonName(person);
 ```
+
+## 动态导入原生类型到Lua
+
+从v1.3.1版本开始，LuaScriptCore提供了ClassImport允许动态导入原生类型到Lua的功能。目的是为了帮助在程序执行过程中需要调用非LuaObjectClass子类型的原生对象功能。若要使用ClassImport请注册模块：
+
+```
+_luaContext.registerModule(LuaClassImport.class);
+```
+
+假设存在一个NativeData的类型，如：
+
+```
+public class NativeData
+{
+    public String dataId;
+    private HashMap<String, String> _data = new HashMap<String, String>();
+
+    public static Person createPerson()
+    {
+        return new Person();
+    }
+
+    public void setData(String key, String value)
+    {
+        _data.put(key, value);
+    }
+
+    public String getData(String key)
+    {
+        return _data.get(key);
+    }
+}
+```
+
+然后设置允许动态导出的类型，基于安全的考虑默认是不允许导出任意类型到Lua中的，所以必须要设置哪些类型允许被导出，如：
+
+```
+ArrayList<Class> exportsClasses = new ArrayList<Class>();
+exportsClasses.add(NativeData.class);
+LuaClassImport.setInculdesClasses(_luaContext, exportsClasses);
+```
+
+然后在Lua中进行使用：
+
+```
+local Data = ClassImport('cn.vimfung.luascriptcore.sample.NativeData'); 
+print(Data); 
+local d = Data.create(); 
+print(d); 
+d:setDataId('xxxx'); 
+print(d:dataId()); 
+d:setData('xxx','testKey'); 
+print(d:getData('testKey'));
+```
+
+**关于ClassImport的几点注意事项**
+
+1. 只能导入允许的类型。
+2. 当导入LuaObjectClass的子类型时会触发类型注册，并返回指定类型。
+3. ClassImport导入的类型为全属性全方法导出，不带有继承特性（导入LuaObjectClass子类型除外）。
