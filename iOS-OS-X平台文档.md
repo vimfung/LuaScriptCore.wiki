@@ -419,6 +419,7 @@ LuaClassImport.setInculdesClasses(classes: [LSCTNativeData.self], context: _cont
 
 ```
 local Data = ClassImport('LSCTNativeData'); 
+-- 如果为Swift类型需要带模块名称，如：local Data = ClassImport('ModuleName.LSCTNativeData');
 print(Data); 
 local d = Data.create(); 
 print(d); 
