@@ -340,3 +340,90 @@ person:walk();
 person:speak();
 Person.printPersonName(person);
 ```
+
+## 动态导入原生类型到Lua
+
+从v1.3.1版本开始，LuaScriptCore提供了ClassImport允许动态导入原生类型到Lua的功能。目的是为了帮助在程序执行过程中需要调用非LSCObjectClass子类型的原生对象功能。若要使用ClassImport请注册模块：
+
+**Objective-C中**
+
+```
+[self.context registerModuleWithClass:[LSCClassImport class]];
+```
+
+**Swift中**
+
+```
+_context.registerModule(moduleClass: LuaClassImport.self);
+```
+
+假设存在一个LSCTNativeData的类型，如：
+
+**Objective-C中**
+
+```
+@interface LSCTNativeData : NSObject
+
+@property (nonatomic, copy) NSString *dataId;
+
++ (LSCTNativeData *)createData;
+
+- (void)setData:(NSString *)data key:(NSString *)key;
+
+- (NSString *)getData:(NSString *)key;
+
+@end
+```
+
+**Swift中**
+
+```
+class LSCTNativeData: NSObject
+{
+    var dataId : String? = nil;
+    
+    private var _data : Dictionary<String, String> = Dictionary();
+    
+    public class func createData () -> LSCTNativeData
+    {
+        return LSCTNativeData();
+    }
+    
+    public func setData(value : String, key : String) -> Void
+    {
+        _data[key] = value;
+    }
+    
+    public func getData(key : String) -> String
+    {
+        return _data[key]!;
+    }
+}
+```
+
+然后设置允许动态导出的类型，基于安全的考虑默认是不允许导出任意类型到Lua中的，所以必须要设置哪些类型允许被导出，如：
+
+**Objective-C中**
+
+```
+[LSCClassImport setInculdesClasses:@[LSCTNativeData.class] withContext:self.context];
+```
+
+**Swift中**
+
+```
+LuaClassImport.setInculdesClasses(classes: [LSCTNativeData.self], context: _context);
+```
+
+然后在Lua中进行使用：
+
+```
+local Data = ClassImport('LSCTNativeData'); 
+print(Data); 
+local d = Data.create(); 
+print(d); 
+d:setDataId('xxxx'); 
+print(d:dataId()); 
+d:setData('xxx','testKey'); 
+print(d:getData('testKey'));
+```
