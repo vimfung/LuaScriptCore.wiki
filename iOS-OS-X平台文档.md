@@ -427,3 +427,9 @@ print(d:dataId());
 d:setData('xxx','testKey'); 
 print(d:getData('testKey'));
 ```
+
+** 关于ClassImport的几点注意事项 **
+
+1. 只能导入允许的类型。
+2. 当导入LSCObjectClass的子类型时会触发类型注册，并返回指定类型。
+3. ClassImport导入的类型为全属性全方法导出，不带有继承特性（导入LSCObjectClass子类型除外）。
