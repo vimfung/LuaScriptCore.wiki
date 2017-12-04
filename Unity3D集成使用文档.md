@@ -1,8 +1,7 @@
 # 集成说明
 
-1. 下载源码到本地
-2. 打开Release/Unity目录。
-3. 直接双击“LuaScriptCore.unitypackage”文件，根据提示把包导入到Unity项目的Assets/Plugins目录中。
+1. 下载[LuaScriptCore_Unity_2.0.0.unitypackage](https://github.com/vimfung/LuaScriptCore/releases/download/2.0.0/LuaScriptCore_Unity_2.0.0.unitypackage)
+2. 直接双击“LuaScriptCore.unitypackage”文件，根据提示把包导入到Unity项目的Assets/Plugins目录中。
 4. 导入成功后则可以正常使用LuaScriptCore了。
 
 ### 关于重新编译的问题
@@ -87,51 +86,87 @@ LuaValue retValue = LuaContext.currentContext.callMethod ("add",
 Debug.Log (string.Format ("result = {0}", retValue.toNumber ()));
 ```
 
-## 模块化扩展
+## 模块化扩展 & 面向对象
 
-LuaContext所定义的方法都是全局的，有时候需要对一系列的方法进行一个包装，希望这些方法都归类在某个模块下，一来方便根据模块来划分方法的功能，二来可以避免名称的冲突。因此，可以使用LuaModule来对Lua的功能进行扩展。需要根据下面步骤实现：
+LuaContext所定义的方法都是全局的，有时候需要对一系列的方法进行一个封装，希望这些方法都归类在某个模块下，一来方便根据模块来划分方法的功能，二来可以避免名称的冲突，同时也可以使用面向对象的方式在Lua中进行代码编写。因此，LuaScripCore提供了`LuaExportType`来让原生代码中的类型方便快速地导入到Lua中，供Lua进行调用。其实现步骤如下：
 
-1. 新声明一个模块类继承于LuaModule类（必须继承于LuaModule类，否则无法进行模块注册）
-2. 在创建的模块类中定义需要导出到lua的类方法(即由static修饰的方法)，声明方法完全跟C#的方法一样（对于不想导出到Lua的方法可以使用非public权限修饰），但需要注意的是**结构体**是无法作为参数或者返回值与Lua进行交互。
-3. 调用LuaContext的registerModule方法将定义的类型传入即完成功能模块的扩展。
+1. 新声明一个原生类型并实现LuaExportType接口
+2. 在创建的类型中定义需要导出到Lua的方法和属性，声明方式完全跟Java的方法一样（对于不想导出到Lua的方法可以在定义时使用下划线“_”开头）。
 
 下面例子定义了一个日志模块，如：
 
-**在C#代码中定义LuaModule的子类**
-
 ```
-public class LogModule : LuaModule
+/**
+ * 日志模块
+ * Created by vimfung on 16/9/23.
+ */
+public class Log : LuaExportType
 {
-	public static void writeLog(String message)
-	{
-		Debug.Log(message);
-	}
+    public string prefix;
+
+    public void writeLog(string message)
+    {
+        Debug.Log(message);
+    }
+
+    private static Log _instance = new Log();
+    public static Log sharedInstance()
+    {
+        return _instance;
+    }
 }
 ```
 
-注册模块
+在Lua中则可进行如下调用：
 
 ```
-LuaContext.currentContext.registerModule<LogModule> ();
+local log = Log.sharedInstance();
+log.prefix = "LuaScriptCore";
+log.writeLog('Hello Lua Module!');
 ```
+### 构造 & 销毁
 
-**在Lua代码中调用**
-
-```
-LogModule.writeLog('Hello Lua Module!');
-```
-
-## 让Lua面向对象
-
-Lua中没有明确的面向对象特性，LuaScriptCore提供了一个面向对象的扩展，Lua可以简单地封装类型，并且进行类型实例的使用。首先需要先注册面向对象的模块类LuaObjectClass（如果原生层有继承于LuaObjectClass类的子类需要注册时，该步骤可省略），如：
-
-**C#中**
+导出到Lua的原生类型都会默认带有一个构造对象的方法`create`，通过该方法可以构造指定类型的对象。如：
 
 ```
-LuaContext.currentContext.registerModule<LuaObjectClass> ();
+local obj = Object.create();
 ```
 
-注册成功后，可以直接在Lua中定义类型，如：
+如果需要在实例对象构造或者销毁时做一些操作，则可以通过重写类型的`init`和`destroy`方法来实现。如：
+
+```
+function Object.prototype:init ()
+    print ("object created!");
+end
+
+function Object.prototype:destroy()
+    print ("object destroy!");
+end
+```
+
+### 类型原型
+
+Lua中引入了原型`prototype`实现，每个导出的原生类型带有此属性。其包含了类型的实例方法和属性定义。如果需要扩展某个类型的实例方法和属性，则可通过修改`prototype`来实现。例如为`Object`类型增加`print`实例方法:
+
+```
+function Object.prototyp:print()
+    print(self);
+end
+```
+
+对于类方法扩展，则可以直接在类型中进行声明，如：
+
+```
+function Object.createObject(name)
+    local instance = Object.create();
+    instance.name = name;
+    return instance;
+end
+```
+
+### 继承
+
+Lua中可以通过`subclass`直接子类化原生类型来生成一个新的类型，如：
 
 ```
 Object.subclass("MyClass");
@@ -142,141 +177,52 @@ function MyClass:init ()
 end
 
 -- 定义类型属性
-MyClass.property = 0;
+MyClass.prototype.propertyName = 0;
 
 local instance = MyClass.create();
-print (instance.property);
+print (instance.propertyName);
 ```
 
 上述代码的subclass就是子类化对象方法，其接收一个类型名称参数，调用后会创建一个对应名称的类型。该类型拥有Object的所有特性。
-
-对于Lua的类定义有如下设定：
-
-> 1. 所有类型的根类是Object，这个注册LuaObjectClass后会有这个类的定义.
-> 2. 必须使用subclass方法来进行子类化，必须传入一个有效并且不重复的类型名称参数。
-> 3. 必须使用类型的create方法进行类对象的实例化。
-> 4. 类型中的方法（即类方法）都以.号进行调用，类实例中的方法都以:号进行调用。类型和实例的属性都以.号进行访问。
-> 5. 每个类中都有一个叫super的属性来指代其父类型。
-> 6. 需要调用父类方法时，请使用"类型.super.method"方式进行调用，如：`MyClass.super.test();`。
-> 7. 当类实例对象初始化时会触发init方法，销毁时会触发destroy方法，可以通过重写这些方法来进行一些额外的工作。
-
-如果需要让原生类直接映射到Lua中，按照下面步骤实现：
-
-1. 定义一个新的类继承于LuaObjectClass类。
-2. 定义新类型的属性和方法（**注：原生类中的属性会转换为Lua类中的setXXX和XXX方法**），对于不想导出到Lua中的方法或属性可以在声明时使用非public权限来修饰。
-3. 定义类的类方法会导出给类型，定义实例方法会导出给类型的实例。
-4. 调用LuaContext的registerModule方法将定义的类型传入即完成Lua类的声明。导入时可以直接导入子类，LuaContext会检测是否有导入根类型。
-
-**如在C#中有如下类型定义**
+当继承类需要覆盖父级类型的某个方法时，只要直接重写一遍父级方法即可，如下代码所示：
 
 ```
-public class Person : LuaObjectClass 
-{
-	private string _name;
-	public string name
-	{
-		get 
-		{
-			return _name;
-		}
-		set
-		{
-			_name = value;
-		}
-	}
+-- 创建一个Object的类方法
+function Object.classMethodName ()
+    print ("Object classMethodName call");
+end
 
-	public static Person printPerson(Person p)
-	{
-		Debug.Log (p.name);
-		return p;
-	}
+-- 创建子类
+Object.subclass("MyClass");
 
-	public static Person createPerson()
-	{
-		return new Person ();
-	}
-
-	public void speak()
-	{
-		Debug.Log (string.Format("{0} speak", this.name));
-	}
-}
+-- 覆盖父类方法
+function MyClass.classMethodName ()
+    print ("MyClass classMethodName call");
+end
 ```
-
-然后对该类型进行注册：
+如果需要在覆盖方法中调用父级方法，可以使用类型的`super`属性，如：
 
 ```
-LuaContext.currentContext.registerModule<Person> ();
+function MyClass.classMethodName ()
+    MyClass.super.classMethodName();
+    print ("MyClass classMethodName call");
+end
 ```
-
-注册成功后，在lua中即可使用该类型：
-
-```
-local person = Person.create();
-person:setName("vimfung");
-person:speak();
-Person.printPerson(person);
-```
-
-## 动态导入原生类型到Lua
-
-从v1.3.1版本开始，LuaScriptCore提供了ClassImport允许动态导入原生类型到Lua的功能。目的是为了帮助在程序执行过程中需要调用非LuaObjectClass子类型的原生对象功能。若要使用ClassImport请注册模块：
+实例方法的覆盖方式大致相同，如：
 
 ```
-LuaContext.currentContext.registerModule<LuaClassImport> ();
+-- 创建一个Object的实例方法
+function Object.prototype:instanceMethodName ()
+    print ("Object instanceMethodName call");
+end
+
+-- 创建子类
+Object.subclass("MyClass");
+
+-- 覆盖父类方法
+function MyClass.prototype:instanceMethodName ()
+    -- 调用父级方法
+    MyClass.prototype.super.instanceMethodName(self);
+    print ("MyClass instanceMethodName call");
+end
 ```
-
-假设存在一个NativeData的类型，如：
-
-```
-public class NativeData
-{
-	public NativeData ()
-	{
-	}
-
-	private string _dataId;
-
-	public string dataId
-	{
-		get
-		{
-			return _dataId;
-		}
-		set
-		{
-			_dataId = value;
-		}
-	}
-
-	public static Person createPerson()
-	{
-		return new Person ();
-	}
-}
-```
-
-然后设置允许动态导出的类型，基于安全的考虑默认是不允许导出任意类型到Lua中的，所以必须要设置哪些类型允许被导出，如：
-
-```
-LuaClassImport.setIncludesClasses (LuaContext.currentContext, new List<Type> (){ typeof(NativeData) });
-```
-
-然后在Lua中进行使用：
-
-```
-local Data = ClassImport('cn.vimfung.test.Person'); 
-print(Data); 
-local d = Data.create(); 
-print(d); 
-d:setDataId('xxxx'); 
-print(d:dataId()); 
-d:setData('xxx','testKey'); 
-print(d:getData('testKey'));
-```
-
-**关于ClassImport的几点注意事项**
-
-1. 只能导入允许的类型。
-2. 当导入LuaObjectClass的子类型时会触发类型注册，并返回指定类型。
-3. ClassImport导入的类型为全属性全方法导出，不带有继承特性（导入LuaObjectClass子类型除外）。
