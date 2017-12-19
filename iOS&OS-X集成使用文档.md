@@ -232,7 +232,7 @@ class LogModule : NSObject, LuaExportType
 ```
 local log = Log.sharedInstance();
 log.prefix = "LuaScriptCore";
-log.writeLog('Hello Lua Module!');
+log:writeLog('Hello Lua Module!');
 ```
 
 ### 构造 & 销毁
