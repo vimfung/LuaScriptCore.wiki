@@ -316,7 +316,7 @@ end
 
 ```
 function MyClass:classMethodName ()
-    MyClass.super:classMethodName();
+    MyClass.super.classMethodName(self);
     print ("MyClass classMethodName call");
 end
 ```
