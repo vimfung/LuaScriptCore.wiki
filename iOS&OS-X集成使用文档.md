@@ -7,7 +7,7 @@
 
 ## 手动集成
 
-1. 下载[LuaScriptCore_iOS_OSX_2.0.0.zip](https://github.com/vimfung/LuaScriptCore/releases/download/2.0.0/LuaScriptCore_Android_2.0.0.zip)
+1. 下载[LuaScriptCore_iOS_OSX_2.2.0.zip](https://github.com/vimfung/LuaScriptCore/releases/download/2.2.0/LuaScriptCore_iOS_OSX_2.2.0.zip)
 2. 解压压缩包
 3. 直接拖动目录到XCode的工程下进行导入，导入时记得勾选"Copy items if needed"。
 4. 导入成功后则可以正常使用LuaScriptCore了。
@@ -209,6 +209,7 @@ class Log : NSObject, LuaExportType
 **注：Swift4后对于导出方法请在方法声明中加入@objc**， 如：
 
 ```
+@objc(LogModule)
 class LogModule : NSObject, LuaExportType
 {
     @objc var prefix : String = "";
@@ -230,17 +231,17 @@ class LogModule : NSObject, LuaExportType
 在Lua中则可进行如下调用：
 
 ```
-local log = Log.sharedInstance();
+local log = Log:sharedInstance();
 log.prefix = "LuaScriptCore";
 log:writeLog('Hello Lua Module!');
 ```
 
 ### 构造 & 销毁
 
-导出到Lua的原生类型都会默认带有一个构造对象的方法`create`，通过该方法可以构造指定类型的对象。如：
+导出到Lua的原生类型可以直接通过`类型()`方式来构造类型对象。如：
 
 ```
-local obj = Object.create();
+local obj = Object();
 ```
 
 如果需要在实例对象构造或者销毁时做一些操作，则可以通过重写类型的`init`和`destroy`方法来实现。如：
@@ -268,8 +269,8 @@ end
 对于类方法扩展，则可以直接在类型中进行声明，如：
 
 ```
-function Object.createObject(name)
-    local instance = Object.create();
+function Object:createObject(name)
+    local instance = self();
     instance.name = name;
     return instance;
 end
@@ -280,7 +281,7 @@ end
 Lua中可以通过`subclass`直接子类化原生类型来生成一个新的类型，如：
 
 ```
-Object.subclass("MyClass");
+Object:subclass("MyClass");
 
 -- 重写类型的初始化方法
 function MyClass:init ()
@@ -290,7 +291,7 @@ end
 -- 定义类型属性
 MyClass.prototype.propertyName = 0;
 
-local instance = MyClass.create();
+local instance = MyClass();
 print (instance.propertyName);
 ```
 
@@ -299,23 +300,23 @@ print (instance.propertyName);
 
 ```
 -- 创建一个Object的类方法
-function Object.classMethodName ()
+function Object:classMethodName ()
     print ("Object classMethodName call");
 end
 
 -- 创建子类
-Object.subclass("MyClass");
+Object:subclass("MyClass");
 
 -- 覆盖父类方法
-function MyClass.classMethodName ()
+function MyClass:classMethodName ()
     print ("MyClass classMethodName call");
 end
 ```
 如果需要在覆盖方法中调用父级方法，可以使用类型的`super`属性，如：
 
 ```
-function MyClass.classMethodName ()
-    MyClass.super.classMethodName();
+function MyClass:classMethodName ()
+    MyClass.super:classMethodName();
     print ("MyClass classMethodName call");
 end
 ```
@@ -328,12 +329,12 @@ function Object.prototype:instanceMethodName ()
 end
 
 -- 创建子类
-Object.subclass("MyClass");
+Object:subclass("MyClass");
 
 -- 覆盖父类方法
 function MyClass.prototype:instanceMethodName ()
     -- 调用父级方法
-    MyClass.prototype.super.instanceMethodName(self);
+    MyClass.super.prototype.instanceMethodName(self);
     print ("MyClass instanceMethodName call");
 end
 ```
