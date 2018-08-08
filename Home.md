@@ -155,27 +155,60 @@ print (obj);
 
 # 最近更新
 
-## Release 2.2.0 - [下载](https://github.com/vimfung/LuaScriptCore/releases/tag/2.2.0)
+## Release 2.3.0 - [下载](https://github.com/vimfung/LuaScriptCore/releases/tag/2.3.0)
 
-本次更新内容包括：
+更新内容：
 
-1. 废弃原有构造函数`create`，使用`类型()`方式构造对象；
+1. 增加线程安全机制
+2. lua核心升级至5.3.5版本
+3. 修复Android平台下使用`ArrayList`作为参数传入`callMethod`中无效问题。
+4. 允许Android、Unity平台下使用泛型作为参数传入lua。
+5. 修复Android平台下map中设置null元素转换失败问题
+6. Android和Unity平台下的`LuaExportTypeConfig`和`LuaExportTypeAnnotation`标注过期（后续版本将移除），使用`LuaExclude`注解（特性）来代替:
 
-2. 统一使用冒号来进行类方法和实例方法的声明和调用（之前版本类方法用点语法，实例方法用冒号语法）。
+**Android平台**
 
-3. 优化类型加载逻辑，提升执行效率。
+```
+//调整前
+@LuaExportTypeConfig(excludeExportInstanceMethodsNames = {"method1", "method2"})
+class TargetClass implements LuaExportType
+{
+    public void method1 () {}
+    public void method2 () {}
+}
 
-4. `Object`类型新增`typeMapping`方法，用于为原生类型定义别名。
+//调整后
+class TargetClass implements LuaExportType
+{
+    @LuaExclude
+    public void method1 () {}
 
-5. `LuaContext`新增`raiseException`原生方法，用于抛出Lua执行异常。
+    @LuaExclude
+    public void method2 () {}
+}
+```
 
-6. 修复iOS、OSX下Function类型传入原生层后释放时崩溃问题。
+**Unity平台**
 
-7. 修复iOS、OSX下32位设备返回布尔类有误问题。
+```
+//调整前
+[LuaExportTypeAnnotation(excludeExportInstanceMethodNames=new string[]{"method1", "method2"})]
+class TargetClass : LuaExportType 
+{
+    public void method1 () {}
+    public void method2 () {}
+}
 
-8. 修复Windows下编译Android项目报错问题。
+//调整后
+class TargetClass : LuaExportType 
+{
+    [LuaExclude]
+    public void method1 () {}
 
-**注：由于本次更新涉及语法变更，更新后需要调整变更的语法，请使用旧版本的同学谨慎升级**
+    [LuaExclude]
+    public void method2 () {}
+}
+```
 
 ## [更多更新历史](https://github.com/vimfung/LuaScriptCore/wiki/%E6%9B%B4%E6%96%B0%E5%8E%86%E5%8F%B2)
 
