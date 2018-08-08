@@ -6,7 +6,7 @@
 
 ## 手动集成
 
-1. 下载[LuaScriptCore_Android_2.2.0.zip](https://github.com/vimfung/LuaScriptCore/releases/download/2.2.0/LuaScriptCore_Android_2.2.0.zip)
+1. 下载[LuaScriptCore_Android_2.3.0.zip](https://github.com/vimfung/LuaScriptCore/releases/download/2.3.0/LuaScriptCore_Android_2.3.0.zip)
 2. 解压压缩包，将目录中的LuaScriptCore.jar文件拷贝到项目的libs目录中，其他的子目录（如：arm64-v8a、armeabi等）拷贝到jniLibs目录中。
 3. 在Android Studio中选中刚添加的LuaScriptCore.jar，右键弹出菜单选择"Add As Library..."。
 4. 打开主模块的build.gradle配置文件，设置jniLibs.srcDirs属性，如下：
