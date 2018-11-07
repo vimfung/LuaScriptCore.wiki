@@ -89,3 +89,44 @@ NSString *scriptPath = [NSString stringWithFormat:@"%@/Documents/test.lua", NSHo
 LSCValue *retVal = [context evalScriptFromFile:scriptPath];
 NSLog(@"retVal = %@", [retVal toString]);
 ```
+
+---
+
+### callMethodWithName:arguments:
+
+使用该方法可以在原生层让一个lua层的方法进行调用执行并返回结果，传入方法名称和参数即可。其中方法的每个参数要求封装到一个`LSCValue`对象中，并且添到一个`NSArray`类型中传入给方法，数组的元素位置表示参数的顺序（下标0的元素表示方法第一个参数，下标1表示第二个参数，如此类推）。
+
+对于`registerMethodWithName:block:`注册到lua的方法，同样可以使用该方法进行调用。
+
+###### 声明
+
+`- (LSCValue *)callMethodWithName:(NSString *)methodName arguments:(NSArray<LSCValue *> *)arguments;`
+
+###### 参数
+
+- methodName: 方法名称，全局方法可以直接写方法名，如果是某个对象/`Table`中的方法可以使用`xxx:methodName`或`xxx.methodName`方式传入（其中`xxx`为对象/`Table`的名称）。
+- arguments: 参数列表，所需参数先放入`NSArray`对象中，再统一传入方法。
+
+###### 返回值
+
+方法的返回值会被封装在`LSCValue`对象中返回，开发者可以通过LSCValue来取得返回值并作后续的操作。
+
+###### 示例
+
+假设lua中存在下面一个方法
+
+```
+function testMethod(msg)
+
+    return "say: " .. msg
+
+end
+```
+
+原生层可以这样调用
+
+```
+NSArray<LSCValue *> *args = @[[LSCValue stringValue:@"Hello World"]];
+LSCValue *retVal = [context callMethodWithName:@"testMethod" arguments:args];
+NSLog(@"retVal = %@", [retVal toString]);
+```
