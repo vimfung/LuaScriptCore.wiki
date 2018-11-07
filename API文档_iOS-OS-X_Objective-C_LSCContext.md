@@ -105,7 +105,7 @@ NSLog(@"retVal = %@", [retVal toString]);
 ###### 参数
 
 - methodName: 方法名称，全局方法可以直接写方法名，如果是某个对象/`Table`中的方法可以使用`xxx:methodName`或`xxx.methodName`方式传入（其中`xxx`为对象/`Table`的名称）。
-- arguments: 参数列表，所需参数先放入`NSArray`对象中，再统一传入方法。
+- arguments: 参数列表，所需参数先封装成`LSCValue`对象后放入`NSArray`对象中，再统一传入方法。
 
 ###### 返回值
 
@@ -129,4 +129,40 @@ end
 NSArray<LSCValue *> *args = @[[LSCValue stringValue:@"Hello World"]];
 LSCValue *retVal = [context callMethodWithName:@"testMethod" arguments:args];
 NSLog(@"retVal = %@", [retVal toString]);
+```
+
+---
+
+### registerMethodWithName:block:
+
+将一段原生层的处理逻辑注册为一个lua方法提供lua层调用。对于一些功能lua无法直接处理的（如调用手机的摄像头拍照），可以使用该方法让原生层来负责处理，并在lua层生成一个方法入口，让lua层在任何地方都可以调用。
+
+其中原生处理逻辑也block形式传入给方法，其声明如下：
+
+`typedef LSCValue* (^LSCFunctionHandler) (NSArray<LSCValue *> *arguments);`
+
+###### 声明
+
+`- (void)registerMethodWithName:(NSString *)methodName block:(LSCFunctionHandler)block;`
+
+###### 参数
+
+- methodName: 注册到lua层的方法名称。如果lua存在同名方法，则会被该操作覆盖之前的方法。
+- block: 方法的处理逻辑。
+
+###### 示例
+
+```
+[context registerMethodWithName:@"testMethod" block:^LSCValue* (NSArray<LSCValue *> *arguments) {
+
+    return @"Hello World!";
+
+}];
+```
+
+lua中可以这样调用
+
+```
+local retVal = testMethod();
+print (retVal);
 ```
