@@ -2,7 +2,19 @@
 
 # LSCContext
 
-- [Summary](#Summary)
+- [简介](#Summary)
+- [构造器](#Constructor)
+  - [init](#init)
+- [实例方法](#Instance-methods)
+  - [addSearchPath:](#addsearchpath)
+  - [evalScriptFromString:](#evalscriptfromstring)
+  - [evalScriptFromFile:](#evalscriptfromfile)
+  - [callMethodWithName:arguments:](#callmethodwithnamearguments)
+  - [registerMethodWithName:block:](#registermethodwithnameblock)
+  - [onException:](#onexception)
+  - [raiseExceptionWithMessage:](#raiseexceptionwithmessage)
+  - [setGlobalWithValue:forName:](#setglobalwithvalueforname)
+  - [getGlobalForName:](#getglobalforname)
 
 ## Summary
 
