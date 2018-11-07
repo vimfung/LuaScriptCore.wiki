@@ -16,6 +16,7 @@
   - [setGlobalWithValue:forName:](#setglobalwithvalueforname)
   - [getGlobalForName:](#getglobalforname)
   - [retainValue:](#retainvalue)
+  - [releaseValue:](#releasevalue)
 
 ## Summary
 
@@ -326,3 +327,36 @@ NSLog(@"value = %@", [value toString]);
 ###### 参数
 
 - value: 需要引用的lua变量。
+
+###### 示例
+
+下例演示对lua传入的function对象进行引用
+
+```
+
+[context registerMethodWithName:@"testMethod" block:^LSCValue* (NSArray<LSCValue *> *arguments) {
+
+    
+    if (arguments.count > 0 && arguments[0].valueType == LSCValueTypeFunction)
+    {
+        [context retainValue:arguments[0]];
+    }
+
+    return [LSCValue nilValue];
+}];
+
+```
+
+---
+
+### releaseValue:
+
+与`retainValue:`方法相对应，用于释放被引用的lua变量。每次调用都会使变量的引用次数减1，直到引用次数为0时，对象被释放。
+
+###### 声明
+
+`- (void)releaseValue:(LSCValue *)value;`
+
+###### 参数
+
+- value: 需要释放的变量
