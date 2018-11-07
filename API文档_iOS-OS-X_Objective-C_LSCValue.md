@@ -9,3 +9,34 @@
 ###### 继承
 
 `LSCValue` > `NSObject`
+
+## Constructor
+
+`LSCValue`不能使用构造来进行对象初始化，需要使用其提供的一系列类方法来进行对象构造。
+
+## Class Methods
+
+### nilValue
+
+创建一个包含`nil`的对象。在给lua传递一个`nil`值时，可以通过该方法创建对象并传给lua层。
+
+###### 声明
+
+`+ (instancetype)nilValue;`
+
+###### 返回值
+
+包含`nil`的`LSCValue`对象实例
+
+###### 示例
+
+下例演示在注册方法中返回`nil`到lua层
+
+```
+[context registerMethodWithName:@"testMethod" block:^LSCValue* (NSArray<LSCValue *> *arguments) {
+
+    return [LSCValue nilValue];
+
+}];
+```
+
