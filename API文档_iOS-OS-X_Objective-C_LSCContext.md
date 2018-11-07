@@ -239,7 +239,7 @@ print (retVal);
 
 ### setGlobalWithValue:forName:
 
-当原生层需要为lua层的某个全局变量赋值可以使用该方法，如果指定变量名称不存在则创建变量，如果存在则覆盖变量原有值。其中变量的值需要先封装到`LSCValue`中再传给方法。
+为lua层的某个全局变量赋值，如果指定变量名称不存在则创建变量，如果存在则覆盖变量原有值。其中变量的值需要先封装到`LSCValue`中再传给方法。
 
 ###### 声明
 
@@ -265,4 +265,29 @@ lua层中就可以对`msg`变量进行使用
 print(msg);  -- 输出Hello World
 ```
 
+---
 
+### getGlobalForName:
+
+通过变量名称来获取lua层中全局变量的值。返回值会封装在`LSCValue`对象中返回给原生层。
+
+###### 声明
+
+`- (LSCValue *)getGlobalForName:(NSString *)name;`
+
+###### 参数
+
+- name: 变量名称
+
+###### 返回值
+
+封装成`LSCValue`对象返回全局变量的值。
+
+###### 示例
+
+下面例子演示获取lua中的全局变量`msg`并打印
+
+```
+LSCValue *value = [context getGlobalForName:@"msg"];
+NSLog(@"value = %@", [value toString]);
+```
