@@ -36,4 +36,28 @@ LSCContext只带有默认构造方法，不需要传递任何参数，初始化�
 NSString *resourcePath = [[NSBundle mainBundle] resourcePath];
 [self addSearchPath:resourcePath];
 ```
+---
 
+### evalScriptFromString:
+
+将lua脚本以字符串形式传给`LSCContext`来解析。这种方式使用灵活，可以在程序执行时动态生成脚本让上下文对象进行解析。脚本内容可以带有返回值（只要在内容最后写入`return`关键字即可返回想要的结果），在方法执行完后，返回值会封装在`LSCValue`对象中。
+
+###### 声明
+
+`- (LSCValue *)evalScriptFromString:(NSString *)string;`
+
+###### 参数
+
+- string: lua脚本字符串
+
+###### 返回值
+
+脚本的返回值会被封装在`LSCValue`对象中返回，开发者可以通过LSCValue来取得返回值并作后续的操作。
+
+###### 示例
+
+```
+NSString *scriptText = @"return \"Hello World!\";";
+LSCValue *retVal = [context evalScriptFromString:scriptText];
+NSLog(@"retVal = %@", [retVal toString]);
+```
