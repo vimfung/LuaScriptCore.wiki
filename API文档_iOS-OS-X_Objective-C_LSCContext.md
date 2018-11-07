@@ -166,3 +166,31 @@ lua中可以这样调用
 local retVal = testMethod();
 print (retVal);
 ```
+
+---
+
+### onException:
+
+在lua脚本执行过程中可能会产生一些异常，通过该方法可以对产生的异常进行捕获并处理，同时也方便在开发过程中的调试工作。
+
+该方法要求传入一个异常处理方法`LSCExceptionHandler`，其声明如下：
+
+`typedef void (^LSCExceptionHandler) (NSString *message);`
+
+###### 声明
+
+`- (void)onException:(LSCExceptionHandler)handler;`
+
+###### 参数
+
+- handler: 异常的处理方法
+
+###### 示例
+
+```
+[context onException:^(NSString *message) {
+
+    NSLog(@"lua exception = %@", message);
+
+}];
+```
