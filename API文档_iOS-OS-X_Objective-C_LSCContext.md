@@ -187,10 +187,49 @@ print (retVal);
 
 ###### 示例
 
+下例是将lua中的异常输出到日志中进行查看，这样可以方便开发中的调试工作。
+
 ```
 [context onException:^(NSString *message) {
 
     NSLog(@"lua exception = %@", message);
 
+}];
+```
+
+---
+
+### raiseExceptionWithMessage:
+
+在lua层调用一个原生方法时，如果lua传入参数不符合规则或者在方法处理过程中出现一些错误，则不能让lua脚本继续向下执行，可以使用该方法来抛出一个lua的异常，让lua中断执行。需要注意的是，在抛出lua异常同时，该方法也会抛出一个原生异常，所以需要原生代码使用`try-catch`来进行异常捕获。
+
+###### 声明
+
+`- (void)raiseExceptionWithMessage:(NSString *)message;`
+
+###### 参数
+
+- message: 抛出异常的消息内容。用于告知异常产生的原因。
+
+###### 示例
+
+下例通过在注册lua方法中判断lua是否有传入一个字符串参数给原生，如果没有则抛出异常。
+
+```
+[context registerMethodWithName:@"testMethod" block:^LSCValue* (NSArray<LSCValue *> *arguments) {
+
+    @try 
+    {
+        if (arguments.count == 0 || arguments[0].valueType != LSCValueTypeString)
+        {
+            [context raiseExceptionWithMessage:@"argument invalid"];
+        }
+
+        return @"Hello World!";
+    }
+    @catch (NSException *exp)
+    {
+        return nil;
+    }
 }];
 ```
