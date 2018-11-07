@@ -40,7 +40,7 @@ NSString *resourcePath = [[NSBundle mainBundle] resourcePath];
 
 ### evalScriptFromString:
 
-将lua脚本以字符串形式传给`LSCContext`来解析。这种方式使用灵活，可以在程序执行时动态生成脚本让上下文对象进行解析。脚本内容可以带有返回值（只要在内容最后写入`return`关键字即可返回想要的结果），在方法执行完后，返回值会封装在`LSCValue`对象中。
+将lua脚本内容以字符串形式传给`LSCContext`来解析。这种方式使用灵活，可以在程序执行时动态生成脚本让上下文对象进行解析。脚本内容可以带有返回值（只要在内容最后写入`return`关键字即可返回想要的结果），在方法执行完后，返回值会封装在`LSCValue`对象中。
 
 ###### 声明
 
@@ -59,5 +59,33 @@ NSString *resourcePath = [[NSBundle mainBundle] resourcePath];
 ```
 NSString *scriptText = @"return \"Hello World!\";";
 LSCValue *retVal = [context evalScriptFromString:scriptText];
+NSLog(@"retVal = %@", [retVal toString]);
+```
+
+---
+
+### evalScriptFromFile:
+
+通过传入lua脚本文件所在路径来解析脚本。传入路径分两种情况：如果脚本包含在应用包内，则可以通过传入相对路径来指定脚本路径。除了前面说到的情况外都必须传入绝对路径来指定脚本的位置。
+
+###### 声明
+
+```
+- (LSCValue *)evalScriptFromFile:(NSString *)path;
+```
+
+###### 参数
+
+- path: lua脚本文件所在路径
+
+###### 返回值
+
+脚本的返回值会被封装在`LSCValue`对象中返回，开发者可以通过LSCValue来取得返回值并作后续的操作。
+
+###### 示例
+
+```
+NSString *scriptPath = [NSString stringWithFormat:@"%@/Documents/test.lua", NSHomeDirectory()];
+LSCValue *retVal = [context evalScriptFromFile:scriptPath];
 NSLog(@"retVal = %@", [retVal toString]);
 ```
