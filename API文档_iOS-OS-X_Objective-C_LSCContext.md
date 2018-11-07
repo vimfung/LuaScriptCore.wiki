@@ -234,3 +234,35 @@ print (retVal);
     }
 }];
 ```
+
+---
+
+### setGlobalWithValue:forName:
+
+当原生层需要为lua层的某个全局变量赋值可以使用该方法，如果指定变量名称不存在则创建变量，如果存在则覆盖变量原有值。其中变量的值需要先封装到`LSCValue`中再传给方法。
+
+###### 声明
+
+`- (void)setGlobalWithValue:(LSCValue *)value forName:(NSString *)name;`
+
+###### 参数
+
+- value: 变量的值
+- name: 变量名称
+
+###### 示例
+
+在原生层中为lua的`msg`全局变量赋值
+
+```
+LSCValue *value = [LSCValue stringValue:@"Hello World"];
+[context setGlobalWithValue:value forName:@"msg"];
+```
+
+lua层中就可以对`msg`变量进行使用
+
+```
+print(msg);  -- 输出Hello World
+```
+
+
