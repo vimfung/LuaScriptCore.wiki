@@ -225,7 +225,8 @@ print (retVal);
             [context raiseExceptionWithMessage:@"argument invalid"];
         }
 
-        return @"Hello World!";
+        NSString *msg = [arguments[0] toString];
+        return [NSString stringWithFormat:@"say: %@", msg];
     }
     @catch (NSException *exp)
     {
