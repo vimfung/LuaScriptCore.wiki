@@ -15,6 +15,7 @@
   - [raiseExceptionWithMessage:](#raiseexceptionwithmessage)
   - [setGlobalWithValue:forName:](#setglobalwithvalueforname)
   - [getGlobalForName:](#getglobalforname)
+  - [retainValue:](#retainvalue)
 
 ## Summary
 
@@ -307,3 +308,21 @@ print(msg);  -- 输出Hello World
 LSCValue *value = [context getGlobalForName:@"msg"];
 NSLog(@"value = %@", [value toString]);
 ```
+
+---
+
+### retainValue:
+
+用于保留lua层变量的引用，延长其生命周期。在一般情况下，lua和原生两层变量有着不同且独立的内存管理方式，因此为了避免在原生层操作lua层变量时，lua层已对变量进行内存释放所带来的异常，就要使用该方法来保留lua层对变量的引用，直到原生层调用`releaseValue:`方法后进行释放。最常见的情况是原生层引用lua层以`local`声明的`function`来进行回调。
+
+记得注意的是，调用该方法引用变量，会以引用次数来维护该变量的生命周期，即调用了多少次`retainValue:`方法，就需要对应次数的`releaseValue:`方法才能对变量进行内存释放。同时，被引用的是lua的变量而非传入的`LSCValue`对象，所以不同的`LSCValue`对象封装相同的变量，其引用次数会累计在同一个变量上。
+
+该方法只适用于`function`、`table`、`userdata`以及导出类型对象实例。
+
+###### 声明
+
+`- (void)retainValue:(LSCValue *)value;`
+
+###### 参数
+
+- value: 需要引用的lua变量。
