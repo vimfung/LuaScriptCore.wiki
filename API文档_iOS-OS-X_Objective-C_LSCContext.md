@@ -16,5 +16,24 @@ LSCContext只带有默认构造方法，不需要传递任何参数，初始化�
 
 ## Instance Methods
 
+### addSearchPath:
 
+添加搜索路径。在lua脚本中当使用`require`来引用其他lua脚本时，默认情况下，lua解析器只会查找一些内置的搜索路径（如lua解析器所在目录，系统库目录等）。如果引用的脚本不在这些内置目录中则会提示无法找到对应的脚本文件。这时候就需要使用此方法来添加一个搜索路径，让解析器可以在指定的路径下查找lua脚本文件。
+
+在`LSCContext`中默认添加了应用包目录作为搜索路径（即`[[NSBundle mainBundle] resourcePath]`）。
+
+###### 声明
+
+`- (void)addSearchPath:(NSString *)path;`
+
+###### 参数
+
+- path: 需要搜索的绝对路径地址。
+
+###### 示例
+
+```
+NSString *resourcePath = [[NSBundle mainBundle] resourcePath];
+[self addSearchPath:resourcePath];
+```
 
