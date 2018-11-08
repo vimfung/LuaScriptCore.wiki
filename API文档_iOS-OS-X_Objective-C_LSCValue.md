@@ -2,6 +2,39 @@
 
 # LSCValue
 
+- [简介](#Summary)
+- [构造器](#Constructor)
+- [属性](#Properties)
+  - [valueType](#valuetype)
+- [类方法](#Class-Methods)
+  - [nilValue](#nilvalue)
+  - [numberValue:](#numbervalue)
+  - [booleanValue:](#booleanvalue)
+  - [stringValue:](#stringvalue)
+  - [integerValue:](#integervalue)
+  - [arrayValue:](#arrayvalue)
+  - [dictionaryValue:](#dictionaryvalue)
+  - [dataValue:](#datavalue)
+  - [pointerValue:](#pointervalue)
+  - [functionValue:](#functionvalue)
+  - [tupleValue:](#tuplevalue)
+  - [typeValue:](#typevalue)
+  - [objectValue:](#objectvalue)
+- [实例方法](#Instance-methods)
+  - [toObject](#toobject)
+  - [toString](#tostring)
+  - [toNumber](#tonumber)
+  - [toInteger](#tointeger)
+  - [toDouble](#todouble)
+  - [toBoolean](#toboolean)
+  - [toData](#todata)
+  - [toArray](#toarray)
+  - [toDictionary](#todictionary)
+  - [toPointer](#topointer)
+  - [toFunction](#tofunction)
+  - [toTuple](#totuple)
+  - [toType](#totype)
+
 ## Summary
 
 所有原生层与lua层的数据交互主要由该类型来封装和传递（对于导出类型也一样，只是在方法参数传入和返回时由`LSCContext`自动封装，不需要开发者介入）。其统一了交互中传输的数据类型，帮助开发者快速理解并对其进行使用。
@@ -426,3 +459,104 @@ LSCValue *retVal = [LSCValue tupleValue:tuple];
 
 转换后的布尔值
 
+---
+
+### toData
+
+将包含的值转换为二进制数据并返回。有以下几种情况:
+
+1. 为二进制数据类型，直接返回
+2. 为字符串类型，转换为UTF8编码的二进制数据
+3. 非上述类型，返回`nil`
+
+###### 声明
+
+`- (NSData *)toData;`
+
+###### 返回值
+
+转换后的二进制数据。
+
+---
+
+### toArray
+
+返回包含的数组对象。如果非数组类型`LSCValue`对象，则返回`nil`。
+
+###### 声明
+
+`- (NSArray *)toArray`
+
+###### 返回值
+
+数组对象
+
+---
+
+### toDictionary
+
+返回包含的字典对象。如果非字典类型`LSCValue`对象，则返回`nil`。
+
+###### 声明
+
+`- (NSDictionary *)toDictionary;`
+
+###### 返回值
+
+字典对象
+
+---
+
+### toPointer
+
+将包含的值转换为指针并返回。如果是指针类型`LSCValue`对象则直接返回，否则返回值的指针地址并封装为`LSCPointer`返回。
+
+###### 声明
+
+`- (LSCPointer *)toPointer;`
+
+###### 返回值
+
+转换后的指针对象。
+
+---
+
+### toFunction
+
+返回包含的lua方法，如果非lua方法类型的`LSCValue`对象，则返回`nil`。
+
+###### 声明
+
+`- (LSCFunction *)toFunction;`
+
+###### 返回值
+
+lua方法对象
+
+---
+
+### toTuple
+
+返回包含的元组，如果非元组类型的`LSCValue`对象，则返回`nil`。
+
+###### 声明
+
+`- (LSCTuple *)toTuple;`
+
+###### 返回值
+
+元组
+
+---
+
+### toType
+
+返回包含的导出类型，如果非导出类型的`LSCValue`对象，则返回`nil`。
+
+###### 声明
+
+`- (LSCExportTypeDescriptor *)toType;`
+
+###### 返回值
+
+导出类型
