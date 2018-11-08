@@ -58,14 +58,6 @@
 
 包含数值的`LSCValue`对象实例
 
-###### 示例
-
-```
-
-LSCValue *numberVal = [LSCValue numberValue:@1024];
-
-```
-
 ---
 
 ### booleanValue:
@@ -83,12 +75,6 @@ LSCValue *numberVal = [LSCValue numberValue:@1024];
 ###### 返回值
 
 包含布尔值的`LSCValue`对象实例
-
-###### 示例
-
-```
-LSCValue *boolVal = [LSCValue booleanValue:YES];
-```
 
 ---
 
@@ -108,10 +94,72 @@ LSCValue *boolVal = [LSCValue booleanValue:YES];
 
 包含字符串的`LSCValue`对象实例
 
+---
+
+### integerValue:
+
+创建包含整型值的`LSCValue`对象。该方法允许传入一个整型数值来初始化对象，由于lua中所有数值类型都使用`number`（浮点数）来表示，因此在传递给lua后会进行转换。
+
+###### 声明
+
+`+ (instancetype)integerValue:(NSInteger)integerValue;`
+
+###### 参数
+
+- integerValue: 整型值
+
+###### 返回值
+
+包含整型值的`LSCValue`对象实例
+
+---
+
+### arrayValue:
+
+创建包含数组(`NSArray`类型)的`LSCValue`对象。数组中的元素可以为任意类型，LSC会根据实际情况来解析并转换到lua对应的数据类型。
+
+###### 声明
+
+`+ (instancetype)arrayValue:(NSArray *)arrayValue;`
+
+###### 参数
+
+- arrayValue: 数组对象
+
+###### 返回值
+
+包含数组的`LSCValue`对象实例
+
 ###### 示例
 
 ```
-LSCValue *stringVal = [LSCValue stringValue:@"Hello World!"];
+NSArray *arr = @[@1024, @"Hello World"];
+LSCValue *arrayVal = [LSCValue arrayValue:arr];
+```
+
+---
+
+### dictionaryValue:
+
+创建包含字典(`NSDictionary`类型)的`LSCValue`对象。字典中的元素可以为任意类型，LSC会根据实际情况来解析并转换到lua对应的数据类型。
+
+###### 声明
+
+`+ (instancetype)dictionaryValue:(NSDictionary *)dictionaryValue;`
+
+###### 参数
+
+- dictionaryValue: 字典对象
+
+###### 返回值
+
+包含字典的`LSCValue`对象实例
+
+###### 示例
+
+```
+NSDictionary *dict = @{@"key1" : @1024, @"key2" : @"Hello World"};
+LSCValue *dictVal = [LSCValue dictionaryValue:dict];
 ```
 
 ---
