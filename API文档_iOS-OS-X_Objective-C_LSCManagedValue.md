@@ -4,6 +4,9 @@
 
 - [简介](#Summary)
 - [构造器](#Constructor)
+  - [initWithValue:context:](#initwithvaluecontext)
+- [属性](#Properties)
+  - [source](#source)
 
 ## Summary
 
@@ -12,16 +15,6 @@
 ###### 继承
 
 `LSCManagedValue` > `NSObject`
-
-## Properties
-
-### source
-
-被引用的值对象。`LSCManagedValue`不是直接对原始值进行管理，而是对封装原始值的`LSCValue`对象进行管理。可以通过这个属性来获取到原始的值。
-
-###### 类型
-
-[`LSCValue`](https://github.com/vimfung/LuaScriptCore/wiki/API文档_iOS-OS-X_Objective-C_LSCValue)
 
 ## Constructor
 
@@ -41,3 +34,13 @@
 ###### 返回值
 
 新创建的`LSCManagedValue`对象
+
+## Properties
+
+### source
+
+被引用的值对象。`LSCManagedValue`不是直接对原始值进行管理，而是对封装原始值的`LSCValue`对象进行管理。可以通过这个属性来获取到原始的值。
+
+###### 类型
+
+[`LSCValue`](https://github.com/vimfung/LuaScriptCore/wiki/API文档_iOS-OS-X_Objective-C_LSCValue)
