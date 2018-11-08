@@ -4,7 +4,6 @@
 
 - [简介](#Summary)
 - [构造器](#Constructor)
-- [实例方法](#Instance-methods)
 
 ## Summary
 
@@ -23,3 +22,22 @@
 ###### 类型
 
 [`LSCValue`](https://github.com/vimfung/LuaScriptCore/wiki/API文档_iOS-OS-X_Objective-C_LSCValue)
+
+## Constructor
+
+### initWithValue:context:
+
+通过指定要引用的值对象[`LSCValue`](https://github.com/vimfung/LuaScriptCore/wiki/API文档_iOS-OS-X_Objective-C_LSCValue)和指定的上下文对象来初始化一个`LSCManagedValue`实例。实例一旦创建就会对[`LSCValue`](https://github.com/vimfung/LuaScriptCore/wiki/API文档_iOS-OS-X_Objective-C_LSCValue)所指定的值进行引用，直到实例销毁才将值进行释放操作。
+
+###### 声明
+
+`- (instancetype)initWithValue:(LSCValue *)value context:(LSCContext *)context;`
+
+###### 参数
+
+- value: 需要应用的值对象
+- context: 上下文对象
+
+###### 返回值
+
+新创建的`LSCManagedValue`对象
