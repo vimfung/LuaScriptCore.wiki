@@ -261,6 +261,24 @@ LSCValue *retVal = [LSCValue tupleValue:tuple];
 
 ---
 
+### typeValue:
+
+创建包含导出类型的`LSCValue`对象实例。导出类型为LSC框架将原生类型映射到lua层作为一种类型进行操作的机制，该类型在原生表示为`LSCExportTypeDescriptor`。
+
+###### 声明
+
+`+ (instancetype)typeValue:(LSCExportTypeDescriptor *)typeDescriptor;`
+
+###### 参数
+
+- typeDescriptor: 导出到lua的原生类型描述对象
+
+###### 返回值
+
+包含导出类型的`LSCValue`对象实例。
+
+---
+
 ### objectValue:
 
 传入一个对象来创建`LSCValue`对象实例，该方法可以让开发者不需要关注传入对象的类型，方法内部会根据传入对象作正确的转换。
@@ -277,4 +295,6 @@ LSCValue *retVal = [LSCValue tupleValue:tuple];
 
 根据传入的参数值不同，创建包含不同值的`LSCValue`对象实例。
 
----
+## Properties
+
+
