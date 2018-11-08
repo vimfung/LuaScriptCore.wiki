@@ -164,6 +164,117 @@ LSCValue *dictVal = [LSCValue dictionaryValue:dict];
 
 ---
 
+### dataValue:
 
+创建包含二进制数据(`NSData`类型)的`LSCValue`对象。lua中没有对应的二进制数据类型，通过该方法传给lua的值会转换成`string`类型进行保存。
 
+###### 声明
 
+`+ (instancetype)dataValue:(NSData *)dataValue;`
+
+###### 参数
+
+- dataValue: 二进制数据
+
+###### 返回值
+
+包含二进制数据的`LSCValue`对象实例
+
+###### 示例
+
+```
+NSData *data = [@"Hello World" dataUsingEncoding:NSUTF8StringEncoding];
+LSCValue *dataVal = [LSCValue dataValue:data];
+```
+
+---
+
+### pointerValue:
+
+创建包含对象指针的`LSCValue`对象实例，该方法要求传入一个`LSCPointer`类型对象，其包含了一个Objective-C类型指针，该类型会转换为lua层中的`light userdata`类型。
+
+###### 声明
+
+`+ (instancetype)pointerValue:(LSCPointer *)pointerValue;`
+
+###### 参数
+
+- pointerValue: 指针类型对象。
+
+###### 返回值
+
+包含指针类型的`LSCValue`对象实例。
+
+###### 示例
+
+```
+NSObject *object = [[NSObject alloc] init];
+LSCPointer *ptr = [[LSCPointer alloc] initWithPtr:&object];
+LSCValue *ptrValue = [LSCValue pointerValue:ptr];
+```
+
+---
+
+### functionValue:
+
+创建包含lua方法(`function`类型)的`LSCValue`对象示例。该方法要求传入一个`LSCFunction`类型对象，其对应lua中的`function`类型，需要注意的是`LSCFunction`无法在原生层直接创建，需要lua层将方法传递给原生层时LSC框架自动构建对象。
+
+###### 声明
+
+`+ (instancetype)functionValue:(LSCFunction *)functionValue;`
+
+###### 参数
+
+- functionValue: lua方法
+
+###### 返回值
+
+包含lua方法的`LSCValue`对象实例。
+
+---
+
+### tupleValue:
+
+创建包含元组的`LSCValue`对象实例。该方法用于原生层向lua层返回一个元组返回值时使用（如`local x,y = getPos();`），其要求传入一个`LSCTuple`类型来表示lua中的元组。
+
+###### 声明
+
+`+ (instancetype)tupleValue:(LSCTuple *)tupleValue;`
+
+###### 参数
+
+- tupleValue: 返回给lua的元组
+
+###### 返回值
+
+包含元组的`LSCValue`对象实例。
+
+###### 示例
+
+```
+LSCTuple *tuple = [[LSCTuple alloc] init];
+[tuple addReturnValue:@1024];
+[tuple addReturnValue:@"Hello World"];
+
+LSCValue *retVal = [LSCValue tupleValue:tuple];
+```
+
+---
+
+### objectValue:
+
+传入一个对象来创建`LSCValue`对象实例，该方法可以让开发者不需要关注传入对象的类型，方法内部会根据传入对象作正确的转换。
+
+###### 声明
+
+`+ (instancetype)objectValue:(id)objectValue;`
+
+###### 参数
+
+- objectValue: 对象，可以任意合法的Objective-C引用类型对象实例。
+
+###### 返回值
+
+根据传入的参数值不同，创建包含不同值的`LSCValue`对象实例。
+
+---
