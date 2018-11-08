@@ -14,6 +14,32 @@
 
 `LSCValue`不能使用构造来进行对象初始化，需要使用其提供的一系列类方法来进行对象构造。
 
+## Properties
+
+### valueType
+
+表示包含值的类型，为枚举类型，取值如下：
+
+|名称|说明|
+|---|---|
+|`LSCValueTypeNil`|空值，`nil`|
+|`LSCValueTypeNumber`|数值类型|
+|`LSCValueTypeBoolean`|布尔类型|
+|`LSCValueTypeString`|字符串类型|
+|`LSCValueTypeArray`|数组类型|
+|`LSCValueTypeMap`|字典类型|
+|`LSCValueTypePtr`|指针类型|
+|`LSCValueTypeObject`|对象类型|
+|`LSCValueTypeInteger`|整型|
+|`LSCValueTypeData`|二进制数据类型|
+|`LSCValueTypeFunction`|方法类型|
+|`LSCValueTypeTuple`|元组类型|
+|`LSCValueTypeClass`|导出类型|
+
+###### 类型
+
+`LSCValueType`
+
 ## Class Methods
 
 ### nilValue
@@ -295,6 +321,47 @@ LSCValue *retVal = [LSCValue tupleValue:tuple];
 
 根据传入的参数值不同，创建包含不同值的`LSCValue`对象实例。
 
-## Properties
+## Instance Methods
 
+### toObject
+
+将包含的值转换为对象并返回。这种方式可以获取`LSCValue`所包含的值，在不关心值类型的情况下可以使用。
+
+###### 声明
+
+`- (id)toObject;`
+
+###### 返回
+
+转换后的对象
+
+---
+
+### toString
+
+将包含的值转换为字符串并返回。
+
+###### 声明
+
+`- (NSString *)toString;`
+
+###### 返回值
+
+转换后的字符串
+
+---
+
+### toNumber
+
+将包含的值转换为数值并返回。
+
+###### 声明
+
+`- (NSNumber *)toNumber;`
+
+###### 返回值
+
+转换后的数值
+
+---
 
