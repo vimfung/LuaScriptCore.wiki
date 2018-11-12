@@ -14,8 +14,38 @@
 
 ###### 示例
 
+在原生层中声明一个`Person`类型
+
 ```
-@interface TestClass : NSObject<LSCExport>
+@interface Person : NSObject<LSCExport>
+
+@property (nonatomic, copy) NSString *name;
+
++ (instancetype)createPerson;
+
+- (void)say:(NSString *)text;
 
 @end
+
+@implementation Person
+
++ (instancetype)createPerson
+{
+    return [[Person alloc] init];
+}
+
+- (void)say:(NSString *)text
+{
+    NSLog(@"%@ say: %@", self.name, text);
+}
+
+@end
+```
+
+在lua中可以这样使用
+
+```
+local person = Person:createPerson();
+person.name = "vimfung";
+person:say("Hello World");
 ```
