@@ -27,7 +27,9 @@ lua中的`function`是可以当作变量进行传递，而对于原生代码来�
 
 ###### 声明
 
-`- (LSCValue *)invokeWithArguments:(NSArray<LSCValue *> *)arguments;`
+```objc 
+- (LSCValue *)invokeWithArguments:(NSArray<LSCValue *> *)arguments;
+```
 
 ###### 参数
 
