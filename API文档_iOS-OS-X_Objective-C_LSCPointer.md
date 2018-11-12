@@ -26,7 +26,9 @@ lua中的`light userdata`是一种可以指向原生对象的变量。它不负�
 
 ###### 声明
 
-`- (instancetype)initWithUserdata:(LSCUserdataRef)ref;`
+```objc
+- (instancetype)initWithUserdata:(LSCUserdataRef)ref;
+```
 
 ###### 参数
 
@@ -41,9 +43,12 @@ lua中的`light userdata`是一种可以指向原生对象的变量。它不负�
 ### initWithPtr:
 
 通过传入一个指针类型来初始化`LSCPointer`对象。
+
 ###### 声明
 
+```objc
 - (instancetype)initWithPtr:(const void *)ptr;
+```
 
 ###### 参数
 
@@ -61,7 +66,9 @@ lua中的`light userdata`是一种可以指向原生对象的变量。它不负�
 
 ###### 声明
 
-`- (const LSCUserdataRef)value;`
+```objc
+- (const LSCUserdataRef)value;
+```
 
 ###### 返回值
 
