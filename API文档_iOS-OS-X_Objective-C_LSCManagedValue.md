@@ -24,7 +24,9 @@
 
 ###### 声明
 
-`- (instancetype)initWithValue:(LSCValue *)value context:(LSCContext *)context;`
+```objc
+- (instancetype)initWithValue:(LSCValue *)value context:(LSCContext *)context;
+```
 
 ###### 参数
 
