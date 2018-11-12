@@ -42,7 +42,9 @@ LSCContext只带有默认构造方法，不需要传递任何参数，初始化�
 
 ###### 声明
 
-`- (void)addSearchPath:(NSString *)path;`
+```objc
+- (void)addSearchPath:(NSString *)path;
+```
 
 ###### 参数
 
@@ -50,7 +52,7 @@ LSCContext只带有默认构造方法，不需要传递任何参数，初始化�
 
 ###### 示例
 
-```
+```objc
 NSString *resourcePath = [[NSBundle mainBundle] resourcePath];
 [self addSearchPath:resourcePath];
 ```
@@ -62,7 +64,9 @@ NSString *resourcePath = [[NSBundle mainBundle] resourcePath];
 
 ###### 声明
 
-`- (LSCValue *)evalScriptFromString:(NSString *)string;`
+```objc
+- (LSCValue *)evalScriptFromString:(NSString *)string;
+```
 
 ###### 参数
 
@@ -74,7 +78,7 @@ NSString *resourcePath = [[NSBundle mainBundle] resourcePath];
 
 ###### 示例
 
-```
+```objc
 NSString *scriptText = @"return \"Hello World!\";";
 LSCValue *retVal = [context evalScriptFromString:scriptText];
 NSLog(@"retVal = %@", [retVal toString]);
@@ -88,7 +92,7 @@ NSLog(@"retVal = %@", [retVal toString]);
 
 ###### 声明
 
-```
+```objc
 - (LSCValue *)evalScriptFromFile:(NSString *)path;
 ```
 
@@ -102,7 +106,7 @@ NSLog(@"retVal = %@", [retVal toString]);
 
 ###### 示例
 
-```
+```objc
 NSString *scriptPath = [NSString stringWithFormat:@"%@/Documents/test.lua", NSHomeDirectory()];
 LSCValue *retVal = [context evalScriptFromFile:scriptPath];
 NSLog(@"retVal = %@", [retVal toString]);
@@ -118,7 +122,9 @@ NSLog(@"retVal = %@", [retVal toString]);
 
 ###### 声明
 
-`- (LSCValue *)callMethodWithName:(NSString *)methodName arguments:(NSArray<LSCValue *> *)arguments;`
+```objc
+- (LSCValue *)callMethodWithName:(NSString *)methodName arguments:(NSArray<LSCValue *> *)arguments;
+```
 
 ###### 参数
 
@@ -133,7 +139,7 @@ NSLog(@"retVal = %@", [retVal toString]);
 
 假设lua中存在下面一个方法
 
-```
+```lua
 function testMethod(msg)
 
     return "say: " .. msg
@@ -143,7 +149,7 @@ end
 
 原生层可以这样调用
 
-```
+```objc
 NSArray<LSCValue *> *args = @[[LSCValue stringValue:@"Hello World"]];
 LSCValue *retVal = [context callMethodWithName:@"testMethod" arguments:args];
 NSLog(@"retVal = %@", [retVal toString]);
@@ -157,11 +163,15 @@ NSLog(@"retVal = %@", [retVal toString]);
 
 其中原生处理逻辑也block形式传入给方法，其声明如下：
 
-`typedef LSCValue* (^LSCFunctionHandler) (NSArray<LSCValue *> *arguments);`
+```objc
+typedef LSCValue* (^LSCFunctionHandler) (NSArray<LSCValue *> *arguments);
+```
 
 ###### 声明
 
-`- (void)registerMethodWithName:(NSString *)methodName block:(LSCFunctionHandler)block;`
+```objc
+- (void)registerMethodWithName:(NSString *)methodName block:(LSCFunctionHandler)block;
+```
 
 ###### 参数
 
@@ -170,7 +180,7 @@ NSLog(@"retVal = %@", [retVal toString]);
 
 ###### 示例
 
-```
+```objc
 [context registerMethodWithName:@"testMethod" block:^LSCValue* (NSArray<LSCValue *> *arguments) {
 
     return @"Hello World!";
@@ -180,7 +190,7 @@ NSLog(@"retVal = %@", [retVal toString]);
 
 lua中可以这样调用
 
-```
+```objc
 local retVal = testMethod();
 print (retVal);
 ```
@@ -193,11 +203,15 @@ print (retVal);
 
 该方法要求传入一个异常处理方法`LSCExceptionHandler`，其声明如下：
 
-`typedef void (^LSCExceptionHandler) (NSString *message);`
+```objc
+typedef void (^LSCExceptionHandler) (NSString *message);
+```
 
 ###### 声明
 
-`- (void)onException:(LSCExceptionHandler)handler;`
+```objc
+- (void)onException:(LSCExceptionHandler)handler;
+```
 
 ###### 参数
 
@@ -207,7 +221,7 @@ print (retVal);
 
 下例是将lua中的异常输出到日志中进行查看，这样可以方便开发中的调试工作。
 
-```
+```objc
 [context onException:^(NSString *message) {
 
     NSLog(@"lua exception = %@", message);
@@ -223,7 +237,9 @@ print (retVal);
 
 ###### 声明
 
-`- (void)raiseExceptionWithMessage:(NSString *)message;`
+```objc
+- (void)raiseExceptionWithMessage:(NSString *)message;
+```
 
 ###### 参数
 
@@ -233,7 +249,7 @@ print (retVal);
 
 下例通过在注册lua方法中判断lua是否有传入一个字符串参数给原生，如果没有则抛出异常。
 
-```
+```objc
 [context registerMethodWithName:@"testMethod" block:^LSCValue* (NSArray<LSCValue *> *arguments) {
 
     @try 
@@ -261,7 +277,9 @@ print (retVal);
 
 ###### 声明
 
-`- (void)setGlobalWithValue:(LSCValue *)value forName:(NSString *)name;`
+```objc
+- (void)setGlobalWithValue:(LSCValue *)value forName:(NSString *)name;
+```
 
 ###### 参数
 
@@ -272,14 +290,14 @@ print (retVal);
 
 在原生层中为lua的`msg`全局变量赋值
 
-```
+```objc
 LSCValue *value = [LSCValue stringValue:@"Hello World"];
 [context setGlobalWithValue:value forName:@"msg"];
 ```
 
 lua层中就可以对`msg`变量进行使用
 
-```
+```objc
 print(msg);  -- 输出Hello World
 ```
 
@@ -291,7 +309,9 @@ print(msg);  -- 输出Hello World
 
 ###### 声明
 
-`- (LSCValue *)getGlobalForName:(NSString *)name;`
+```objc
+- (LSCValue *)getGlobalForName:(NSString *)name;
+```
 
 ###### 参数
 
@@ -305,7 +325,7 @@ print(msg);  -- 输出Hello World
 
 下面例子演示获取lua中的全局变量`msg`并打印
 
-```
+```objc
 LSCValue *value = [context getGlobalForName:@"msg"];
 NSLog(@"value = %@", [value toString]);
 ```
@@ -322,7 +342,9 @@ NSLog(@"value = %@", [value toString]);
 
 ###### 声明
 
-`- (void)retainValue:(LSCValue *)value;`
+```objc
+- (void)retainValue:(LSCValue *)value;
+```
 
 ###### 参数
 
@@ -332,7 +354,7 @@ NSLog(@"value = %@", [value toString]);
 
 下例演示对lua传入的function对象进行引用
 
-```
+```objc
 
 [context registerMethodWithName:@"testMethod" block:^LSCValue* (NSArray<LSCValue *> *arguments) {
 
@@ -355,7 +377,9 @@ NSLog(@"value = %@", [value toString]);
 
 ###### 声明
 
-`- (void)releaseValue:(LSCValue *)value;`
+```objc
+- (void)releaseValue:(LSCValue *)value;
+```
 
 ###### 参数
 
