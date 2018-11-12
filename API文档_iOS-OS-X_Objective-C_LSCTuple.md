@@ -41,7 +41,9 @@ lua中返回值可以设置为一个元组(`tuple`)进行返回，这样就可�
 
 ###### 声明
 
-`- (void)addReturnValue:(id)returnValue;`
+```objc
+- (void)addReturnValue:(id)returnValue;
+```
 
 ###### 参数
 
@@ -55,7 +57,9 @@ lua中返回值可以设置为一个元组(`tuple`)进行返回，这样就可�
 
 ###### 声明
 
-`- (id)returnValueForIndex:(NSInteger)index;`
+```objc
+- (id)returnValueForIndex:(NSInteger)index;
+```
 
 ###### 参数
 
