@@ -10,13 +10,15 @@
 
 ###### 声明
 
-`@protocol LSCExportType <NSObject>`
+```objc
+@protocol LSCExportType <NSObject>
+```
 
 ###### 示例
 
 在原生层中声明一个`Person`类型
 
-```
+```objc
 @interface Person : NSObject<LSCExport>
 
 @property (nonatomic, copy) NSString *name;
@@ -44,7 +46,7 @@
 
 在lua中可以这样使用
 
-```
+```lua
 local person = Person:createPerson();
 person.name = "vimfung";
 person:say("Hello World");
