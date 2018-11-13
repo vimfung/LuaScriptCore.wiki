@@ -3,6 +3,10 @@
 # LSCExportTypeAnnotation
 
 - [简介](#Summary)
+- [协议方法](#Protocol-methods)
+  - [excludeExportClassMethods](#excludeexportclassmethods)
+  - [excludeProperties](#excludeproperties)
+  - [excludeExportInstanceMethods](#excludeexportinstancemethods)
 
 ## Summary
 
