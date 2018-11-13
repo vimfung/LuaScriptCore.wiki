@@ -69,7 +69,7 @@
 
 ### classMethods
 
-导出类型的类方法集合，记录了每个类方法在lua中的类方法名称以及其对应原生的类方法。
+导出类型的类方法集合，记录了每个类方法在lua中的方法名称以及其对应原生的类方法。
 
 ###### 类型
 
@@ -77,7 +77,15 @@
 
 ---
 
+### instanceMethods
 
+导出类型的实例方法集合，记录了每个类实例方法在lua中的方法名称以及其对应原生的实例方法。
+
+###### 类型
+
+`NSDictionary<NSString *, NSArray<LSCExportMethodDescriptor *> *>`
+
+---
 
 
 
