@@ -13,3 +13,55 @@
 ```objc 
 @protocol LSCExportTypeAnnotation <NSObject>
 ```
+
+###### 示例
+
+下例演示了如何限制`Person`类的`age`属性和`walk`方法导出到lua中
+
+```objc
+
+@interface Person : NSObject<LSCExport, LSCExportTypeAnnotation>
+
+@property (nonatomic, copy) NSString *name;
+
+@property (nonatomic) NSInteger age;
+
++ (instancetype)createPerson;
+
+- (void)say:(NSString *)text;
+
+- (void)walk;
+
+@end
+
+@implementation Person
+
++ (instancetype)createPerson
+{
+    return [[Person alloc] init];
+}
+
+- (void)say:(NSString *)text
+{
+    NSLog(@"%@ say: %@", self.name, text);
+}
+
+- (void)walk
+{
+    NSLog(@"%@ walk", self.name);
+}
+
++ (NSArray<NSString *> *)excludeProperties
+{
+    return @[@"age"];
+}
+
++ (NSArray<NSString *> *)excludeExportInstanceMethods
+{
+    return @[NSStringFromSelector(@selector(walk))];
+}
+
+@end
+```
+
+
