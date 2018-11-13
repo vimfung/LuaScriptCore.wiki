@@ -35,6 +35,51 @@
 
 新创建的导出类型实例
 
+## Properties
+
+### typeName
+
+在lua中的类型名称
+
+###### 类型
+
+`NSString`
+
+---
+
+### prototypeTypeName
+
+原型类型名称，在lua的面向对象协议中，每个类型都包含一个原型（`prototype`）属性，该属性用于记录类型的实例方法和属性声明。
+
+###### 类型
+
+`NSString`
+
+---
+
+### nativeType
+
+导出类型所关联的原生类型。
+
+###### 类型
+
+`Class`
+
+---
+
+### classMethods
+
+导出类型的类方法集合，记录了每个类方法在lua中的类方法名称以及其对应原生的类方法。
+
+###### 类型
+
+`NSDictionary<NSString *, NSArray<LSCExportMethodDescriptor *> *>`
+
+---
+
+
+
 
 
 ## Instance Methods
+
