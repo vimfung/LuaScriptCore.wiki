@@ -218,12 +218,10 @@ func onException (handler : @escaping (String?) -> Void) -> Void
 
 下例是将lua中的异常输出到日志中进行查看，这样可以方便开发中的调试工作。
 
-```objc
-[context onException:^(NSString *message) {
-
-    NSLog(@"lua exception = %@", message);
-
-}];
+```swift
+self.onException { (message) in
+    print("lua exception = \(message)")
+}
 ```
 
 ---
