@@ -148,10 +148,10 @@ end
 
 原生层可以这样调用
 
-```objc
-NSArray<LSCValue *> *args = @[[LSCValue stringValue:@"Hello World"]];
-LSCValue *retVal = [context callMethodWithName:@"testMethod" arguments:args];
-NSLog(@"retVal = %@", [retVal toString]);
+```swift
+let args:[LuaValue] = [LuaValue(stringValue: "Hello World")];
+let retVal = self.callMethod(methodName: "testMethod", arguments: args)
+print("retVal = \(retVal.stringValue)")
 ```
 
 ---
