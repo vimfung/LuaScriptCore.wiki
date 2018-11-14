@@ -123,3 +123,62 @@
 
 ## Instance Methods
 
+### subtypeOfType:
+
+判断是否为指定类型的子类。如果传入类型是该类型的直接或间接父类，则返回`YES`，否则返回`NO`。
+
+###### 声明
+
+```objc
+- (BOOL)subtypeOfType:(LSCExportTypeDescriptor *)typeDescriptor;
+```
+
+###### 参数
+
+- typeDescriptor: 要检测的类型
+
+###### 返回值
+
+如果传入类型是该类型的直接或间接父类，则返回`YES`，否则返回`NO`
+
+---
+
+### classMethodWithName:arguments:
+
+使用该方法来实现类方法的路由，通过传入方法名称和参数来选择最符合要求的类方法进行返回。对于多态的方法参数的集合显得特别重要，方法会根据传入参数类型来决定使用那个方法。
+
+###### 声明
+
+```objc
+- (LSCExportMethodDescriptor *)classMethodWithName:(NSString *)name arguments:(NSArray<LSCValue *> *)arguments;
+```
+
+###### 参数
+
+- name: 方法名称
+- arguments: 方法参数集合
+
+###### 返回值
+
+返回符合的方法描述，如果没有找到与`name`匹配的方法则返回`nil`。
+
+---
+
+### instanceMethodWithName:arguments:
+
+与`classMethodWithName:arguments:`相同，使用该方法来实现实例方法的路由，通过传入方法名称和参数来选择最符合要求的类方法进行返回。
+
+###### 声明
+
+```objc
+- (LSCExportMethodDescriptor *)instanceMethodWithName:(NSString *)name arguments:(NSArray<LSCValue *> *)arguments;
+```
+
+###### 参数
+
+- name: 方法名称
+- arguments: 方法参数集合
+
+###### 返回值
+
+返回符合的方法描述，如果没有找到与`name`匹配的方法则返回`nil`。
