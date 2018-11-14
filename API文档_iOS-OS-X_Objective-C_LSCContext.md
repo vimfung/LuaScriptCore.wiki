@@ -183,7 +183,7 @@ typedef LSCValue* (^LSCFunctionHandler) (NSArray<LSCValue *> *arguments);
 ```objc
 [context registerMethodWithName:@"testMethod" block:^LSCValue* (NSArray<LSCValue *> *arguments) {
 
-    return @"Hello World!";
+    return [LSCValue stringValue:@"Hello World!"];
 
 }];
 ```
