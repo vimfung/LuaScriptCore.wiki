@@ -69,7 +69,7 @@
 
 ### classMethods
 
-导出类型的类方法集合，记录了每个类方法在lua中对应的方法名称以及其对应原生的类方法。
+导出类型的类方法集合，记录了每个类方法在lua中对应的方法名称以及其对应原生类方法。
 
 ###### 类型
 
@@ -79,7 +79,7 @@
 
 ### instanceMethods
 
-导出类型的实例方法集合，记录了每个类实例方法在lua中对应的方法名称以及其对应原生的实例方法。
+导出类型的实例方法集合，记录了每个类实例方法在lua中对应的方法名称以及其对应原生实例方法。
 
 ###### 类型
 
@@ -89,7 +89,37 @@
 
 ### properties
 
-导出类型的属性集合，记录了每个属性在lua中对应的属性名称以及其对应原生的属性。
+导出类型的属性集合，记录了每个属性在lua中对应的属性名称以及其对应原生属性。
+
+###### 类型
+
+`NSMutableDictionary<NSString *, LSCExportPropertyDescriptor *>`
+
+--- 
+
+### parentTypeDescriptor
+
+指向该类型的父类。由于lua没有面向对象特性缘故，导出类型的继承特性需要由此属性进行指定。在lua中即可实现类型继承。
+
+###### 类型
+
+`LSCExportTypeDescriptor`
+
+## Class Methods
+
+### objectTypeDescriptor
+
+通过该方法获取所有类型的根类型描述。如果一个类型描述没有指定其`parentTypeDescriptor`属性，则默认继承于该类型。
+
+###### 声明
+
+```objc
++ (LSCExportTypeDescriptor *)objectTypeDescriptor;
+```
+
+###### 返回值
+
+导出类型的根类型描述对象。
 
 ## Instance Methods
 
