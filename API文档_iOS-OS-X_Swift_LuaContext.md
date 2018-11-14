@@ -156,14 +156,14 @@ print("retVal = \(retVal.stringValue)")
 
 ---
 
-### registerMethodWithName:block:
+### registerMethod (methodName:, block:)
 
 将一段原生层的处理逻辑注册为一个lua方法提供lua层调用。对于一些功能lua无法直接处理的（如调用手机的摄像头拍照），可以使用该方法让原生层来负责处理，并在lua层生成一个方法入口，让lua层在任何地方都可以调用。
 
 其中原生处理逻辑也block形式传入给方法，其声明如下：
 
-```objc
-typedef LSCValue* (^LSCFunctionHandler) (NSArray<LSCValue *> *arguments);
+```swift
+(Array<LuaValue>) -> LuaValue
 ```
 
 ###### 声明
