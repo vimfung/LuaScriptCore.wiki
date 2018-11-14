@@ -107,7 +107,7 @@ func evalScript (filePath : String) -> LuaValue
 
 ```swift
 let scriptPath = "\(NSHomeDirectory())/Documents/test.lua"
-let retVal = self.evalScript(filePath: scriptPath)
+let retVal = context.evalScript(filePath: scriptPath)
 print("retVal = \(retVal.stringValue)")
 ```
 
@@ -150,7 +150,7 @@ end
 
 ```swift
 let args:[LuaValue] = [LuaValue(stringValue: "Hello World")];
-let retVal = self.callMethod(methodName: "testMethod", arguments: args)
+let retVal = context.callMethod(methodName: "testMethod", arguments: args)
 print("retVal = \(retVal.stringValue)")
 ```
 
@@ -168,8 +168,8 @@ print("retVal = \(retVal.stringValue)")
 
 ###### 声明
 
-```objc
-- (void)registerMethodWithName:(NSString *)methodName block:(LSCFunctionHandler)block;
+```swift
+func registerMethod (methodName : String, block: @escaping (Array<LuaValue>) -> LuaValue) -> Void
 ```
 
 ###### 参数
@@ -179,12 +179,10 @@ print("retVal = \(retVal.stringValue)")
 
 ###### 示例
 
-```objc
-[context registerMethodWithName:@"testMethod" block:^LSCValue* (NSArray<LSCValue *> *arguments) {
-
-    return @"Hello World!";
-
-}];
+```swift
+context.registerMethod(methodName: "testMethod") { (arguments) -> LuaValue in
+    return LuaValue(stringValue: "Hello World");
+}
 ```
 
 lua中可以这样调用
