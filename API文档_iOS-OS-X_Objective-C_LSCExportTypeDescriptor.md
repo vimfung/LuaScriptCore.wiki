@@ -4,7 +4,21 @@
 
 - [简介](#Summary)
 - [构造器](#Constructor)
+  - [initWithTypeName:nativeType:](#initwithtypenamenativetype)
+- [属性](#Properties)
+  - [typeName](#typename)
+  - [prototypeTypeName](#prototypetypename)
+  - [nativeType](#nativetype)
+  - [classMethods](#classmethods)
+  - [instanceMethods](#instancemethods)
+  - [properties](#properties-1)
+  - [parentTypeDescriptor](#parenttypedescriptor)
+- [类方法](#Class-methods)
+  - [objectTypeDescriptor](#objecttypedescriptor)
 - [实例方法](#Instance-methods)
+  - [subtypeOfType:](#subtypeoftype)
+  - [classMethodWithName:arguments:](#classmethodwithnamearguments)
+  - [instanceMethodWithName:arguments:](#instancemethodwithnamearguments)
 
 ## Summary
 
