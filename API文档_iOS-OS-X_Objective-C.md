@@ -9,3 +9,4 @@
 - [LSCExportType](https://github.com/vimfung/LuaScriptCore/wiki/API%E6%96%87%E6%A1%A3_iOS-OS-X_Objective-C_LSCExportType)
 - [LSCExportTypeAnnotation](https://github.com/vimfung/LuaScriptCore/wiki/API%E6%96%87%E6%A1%A3_iOS-OS-X_Objective-C_LSCExportTypeAnnotation)
 - [LSCExportTypeDescriptor](https://github.com/vimfung/LuaScriptCore/wiki/API%E6%96%87%E6%A1%A3_iOS-OS-X_Objective-C_LSCExportTypeDescriptor)
+- [LSCExportMethodDescriptor](https://github.com/vimfung/LuaScriptCore/wiki/API%E6%96%87%E6%A1%A3_iOS-OS-X_Objective-C_LSCExportMethodDescriptor)
