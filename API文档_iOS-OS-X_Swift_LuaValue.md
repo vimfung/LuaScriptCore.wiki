@@ -79,15 +79,77 @@ context.registerMethod(methodName: "testMethod") { (arguments) -> LuaValue in
 
 ```swift
 init(intValue : Int)
+init(intValue : Int64)
+init(intValue : UInt64)
 ```
 
 ###### 参数
 
-- intValue: 整型。
+- intValue: 整型值。
 
 ###### 返回值
 
-包含数值的`LuaValue`对象实例
+包含整型值的`LuaValue`对象实例
+
+---
+
+### init(doubleValue:)
+
+创建包含浮点值的`LuaValue`对象。该方法允许传入一个浮点数值来初始化对象。
+
+###### 声明
+
+```swift
+init(doubleValue : Double)
+```
+
+###### 参数
+
+- doubleValue: 浮点值。
+
+###### 返回值
+
+包含浮点值的`LuaValue`对象实例
+
+---
+
+### init(booleanValue:)
+
+创建包含布尔值的`LuaValue`对象。在Swift中的`true`和`false`，会分别对应lua中的`true`和`false`
+
+###### 声明
+
+```swift
+init(booleanValue : Bool)
+```
+
+###### 参数
+
+- booleanValue: 布尔值`true`或`false`
+
+###### 返回值
+
+包含布尔值的`LuaValue`对象实例
+
+---
+
+### init(stringValue:)
+
+创建包含字符串的`LuaValue`对象。
+
+###### 声明
+
+```swift
+init(stringValue : String)
+```
+
+###### 参数
+
+- stringValue: 字符串
+
+###### 返回值
+
+包含字符串的`LuaValue`对象实例
 
 ---
 
