@@ -187,7 +187,7 @@ context.registerMethod(methodName: "testMethod") { (arguments) -> LuaValue in
 
 lua中可以这样调用
 
-```objc
+```lua
 local retVal = testMethod();
 print (retVal);
 ```
@@ -226,14 +226,14 @@ self.onException { (message) in
 
 ---
 
-### raiseExceptionWithMessage:
+### raiseException(message:)
 
 在lua层调用一个原生方法时，如果lua传入参数不符合规则或者在方法处理过程中出现一些错误，则不能让lua脚本继续向下执行，可以使用该方法来抛出一个lua的异常，让lua中断执行。需要注意的是，在抛出lua异常同时，该方法也会抛出一个原生异常，所以需要原生代码使用`try-catch`来进行异常捕获。
 
 ###### 声明
 
-```objc
-- (void)raiseExceptionWithMessage:(NSString *)message;
+```swift
+func raiseException(message : String) -> Void
 ```
 
 ###### 参数
@@ -244,24 +244,23 @@ self.onException { (message) in
 
 下例通过在注册lua方法中判断lua是否有传入一个字符串参数给原生，如果没有则抛出异常。
 
-```objc
-[context registerMethodWithName:@"testMethod" block:^LSCValue* (NSArray<LSCValue *> *arguments) {
-
-    @try 
+```swift
+context.registerMethod(methodName: "testMethod") { (arguments) -> LuaValue in
+            
+    do
     {
-        if (arguments.count == 0 || arguments[0].valueType != LSCValueTypeString)
+        if (arguments.count == 0 || arguments[0].type != LuaValueType.String)
         {
-            [context raiseExceptionWithMessage:@"argument invalid"];
+            try context.raiseException(message: "argument invalid")
         }
-
-        NSString *msg = [arguments[0] toString];
-        return [NSString stringWithFormat:@"say: %@", msg];
+                
+        return LuaValue(stringValue: "say: \(arguments[0].stringValue)")
     }
-    @catch (NSException *exp)
+    catch
     {
-        return nil;
+        return LuaValue();
     }
-}];
+}
 ```
 
 ---
