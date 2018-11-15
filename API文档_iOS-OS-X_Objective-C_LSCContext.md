@@ -260,7 +260,7 @@ typedef void (^LSCExceptionHandler) (NSString *message);
         }
 
         NSString *msg = [arguments[0] toString];
-        return [NSString stringWithFormat:@"say: %@", msg];
+        return [LSCValue stringValue:[NSString stringWithFormat:@"say: %@", msg]];
     }
     @catch (NSException *exp)
     {
