@@ -372,288 +372,50 @@ init(objectValue : AnyObject)
 |`LuaValueType.Tuple`|元组类型|
 |`LuaValueType.Class`|导出类型|
 
+###### 权限
+
+只读
+
 ###### 类型
 
 `LuaValueType`
 
-## Class Methods
+---
 
-### numberValue:
+### intValue
 
-创建包含数值的`LSCValue`对象。其传入值为`NSNumber`类型，可以包含整型或者浮点型，在lua层统一表现为`number`类型。
+将包含的值转换为整型值并返回，有以下几种情况：
 
-###### 声明
+1. 为数值类型，直接转换
+2. 为字符串类型，当只包含数字内容，则直接转换，否则为0
+3. 为对象或指针类型，返回对象或指针的地址值。
 
-```objc
-+ (instancetype)numberValue:(NSNumber *)numberValue;
-```
+###### 权限
 
-###### 参数
+只读
 
-- numberValue: `NSNumber`类型对象，可将整型值或浮点型值封装到该对象中传入方法。
+###### 类型
 
-###### 返回值
-
-包含数值的`LSCValue`对象实例
+`Int`
 
 ---
 
-### booleanValue:
+### doubleValue
 
-创建包含布尔值的`LSCValue`对象。在Objective-C中的`YES`和`NO`，会分别对应lua中的`true`和`false`
+将包含的值转换为浮点数并返回，有以下几种情况：
 
-###### 声明
+1. 为数值类型，直接转换
+2. 为字符串类型，当只包含数字内容，则直接转换，否则为0
+3. 为对象或指针类型，返回对象或指针的地址值。
 
-```objc
-+ (instancetype)booleanValue:(BOOL)boolValue;
-```
+###### 权限
 
-###### 参数
+只读
 
-- boolValue: 布尔值`YES`或`NO`
+###### 类型
 
-###### 返回值
+`Double`
 
-包含布尔值的`LSCValue`对象实例
-
----
-
-### stringValue:
-
-创建包含字符串的`LSCValue`对象。
-
-###### 声明
-
-```objc
-+ (instancetype)stringValue:(NSString *)stringValue;
-```
-
-###### 参数
-
-- stringValue: 字符串
-
-###### 返回值
-
-包含字符串的`LSCValue`对象实例
-
----
-
-### integerValue:
-
-创建包含整型值的`LSCValue`对象。该方法允许传入一个整型数值来初始化对象，由于lua中所有数值类型都使用`number`（浮点数）来表示，因此在传递给lua后会进行转换。
-
-###### 声明
-
-```objc
-+ (instancetype)integerValue:(NSInteger)integerValue;
-```
-
-###### 参数
-
-- integerValue: 整型值
-
-###### 返回值
-
-包含整型值的`LSCValue`对象实例
-
----
-
-### arrayValue:
-
-创建包含数组(`NSArray`类型)的`LSCValue`对象。数组中的元素可以为任意类型，LSC会根据实际情况来解析并转换到lua对应的数据类型。
-
-###### 声明
-
-```objc
-+ (instancetype)arrayValue:(NSArray *)arrayValue;
-```
-
-###### 参数
-
-- arrayValue: 数组对象
-
-###### 返回值
-
-包含数组的`LSCValue`对象实例
-
-###### 示例
-
-```objc
-NSArray *arr = @[@1024, @"Hello World"];
-LSCValue *arrayVal = [LSCValue arrayValue:arr];
-```
-
----
-
-### dictionaryValue:
-
-创建包含字典(`NSDictionary`类型)的`LSCValue`对象。字典中的元素可以为任意类型，LSC会根据实际情况来解析并转换到lua对应的数据类型。
-
-###### 声明
-
-```objc
-+ (instancetype)dictionaryValue:(NSDictionary *)dictionaryValue;
-```
-
-###### 参数
-
-- dictionaryValue: 字典对象
-
-###### 返回值
-
-包含字典的`LSCValue`对象实例
-
-###### 示例
-
-```objc
-NSDictionary *dict = @{@"key1" : @1024, @"key2" : @"Hello World"};
-LSCValue *dictVal = [LSCValue dictionaryValue:dict];
-```
-
----
-
-### dataValue:
-
-创建包含二进制数据(`NSData`类型)的`LSCValue`对象。lua中没有对应的二进制数据类型，通过该方法传给lua的值会转换成`string`类型进行保存。
-
-###### 声明
-
-```objc
-+ (instancetype)dataValue:(NSData *)dataValue;
-```
-
-###### 参数
-
-- dataValue: 二进制数据
-
-###### 返回值
-
-包含二进制数据的`LSCValue`对象实例
-
-###### 示例
-
-```objc
-NSData *data = [@"Hello World" dataUsingEncoding:NSUTF8StringEncoding];
-LSCValue *dataVal = [LSCValue dataValue:data];
-```
-
----
-
-### pointerValue:
-
-创建包含对象指针的`LSCValue`对象实例，该方法要求传入一个`LSCPointer`类型对象，其包含了一个Objective-C类型指针，该类型会转换为lua层中的`light userdata`类型。
-
-###### 声明
-
-```objc
-+ (instancetype)pointerValue:(LSCPointer *)pointerValue;
-```
-
-###### 参数
-
-- pointerValue: 指针类型对象。
-
-###### 返回值
-
-包含指针类型的`LSCValue`对象实例。
-
-###### 示例
-
-```objc
-NSObject *object = [[NSObject alloc] init];
-LSCPointer *ptr = [[LSCPointer alloc] initWithPtr:&object];
-LSCValue *ptrValue = [LSCValue pointerValue:ptr];
-```
-
----
-
-### functionValue:
-
-创建包含lua方法(`function`类型)的`LSCValue`对象示例。该方法要求传入一个`LSCFunction`类型对象，其对应lua中的`function`类型，需要注意的是`LSCFunction`无法在原生层直接创建，需要lua层将方法传递给原生层时LSC框架自动构建对象。
-
-###### 声明
-
-```objc
-+ (instancetype)functionValue:(LSCFunction *)functionValue;
-```
-
-###### 参数
-
-- functionValue: lua方法
-
-###### 返回值
-
-包含lua方法的`LSCValue`对象实例。
-
----
-
-### tupleValue:
-
-创建包含元组的`LSCValue`对象实例。该方法用于原生层向lua层返回一个元组返回值时使用（如`local x,y = getPos();`），其要求传入一个`LSCTuple`类型来表示lua中的元组。
-
-###### 声明
-
-```objc
-+ (instancetype)tupleValue:(LSCTuple *)tupleValue;
-```
-
-###### 参数
-
-- tupleValue: 返回给lua的元组
-
-###### 返回值
-
-包含元组的`LSCValue`对象实例。
-
-###### 示例
-
-```objc
-LSCTuple *tuple = [[LSCTuple alloc] init];
-[tuple addReturnValue:@1024];
-[tuple addReturnValue:@"Hello World"];
-
-LSCValue *retVal = [LSCValue tupleValue:tuple];
-```
-
----
-
-### typeValue:
-
-创建包含导出类型的`LSCValue`对象实例。导出类型为LSC框架将原生类型映射到lua层作为一种类型进行操作的机制，该类型在原生表示为`LSCExportTypeDescriptor`。
-
-###### 声明
-
-```objc
-+ (instancetype)typeValue:(LSCExportTypeDescriptor *)typeDescriptor;
-```
-
-###### 参数
-
-- typeDescriptor: 导出到lua的原生类型描述对象
-
-###### 返回值
-
-包含导出类型的`LSCValue`对象实例。
-
----
-
-### objectValue:
-
-传入一个对象来创建`LSCValue`对象实例，该方法可以让开发者不需要关注传入对象的类型，方法内部会根据传入对象作正确的转换。
-
-###### 声明
-
-```objc
-+ (instancetype)objectValue:(id)objectValue;
-```
-
-###### 参数
-
-- objectValue: 对象，可以任意合法的Objective-C引用类型对象实例。
-
-###### 返回值
-
-根据传入的参数值不同，创建包含不同值的`LSCValue`对象实例。
 
 ## Instance Methods
 
