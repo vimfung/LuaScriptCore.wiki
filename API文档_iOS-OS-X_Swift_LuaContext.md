@@ -4,19 +4,19 @@
 
 - [简介](#Summary)
 - [构造器](#Constructor)
-  - [init](#init)
+  - [init()](#init)
 - [实例方法](#Instance-methods)
-  - [addSearchPath(path:)](#addsearchpath)
-  - [evalScriptFromString:](#evalscriptfromstring)
-  - [evalScriptFromFile:](#evalscriptfromfile)
-  - [callMethodWithName:arguments:](#callmethodwithnamearguments)
-  - [registerMethodWithName:block:](#registermethodwithnameblock)
-  - [onException:](#onexception)
-  - [raiseExceptionWithMessage:](#raiseexceptionwithmessage)
-  - [setGlobalWithValue:forName:](#setglobalwithvalueforname)
-  - [getGlobalForName:](#getglobalforname)
-  - [retainValue:](#retainvalue)
-  - [releaseValue:](#releasevalue)
+  - [addSearchPath(path:)](#addsearchpathpath)
+  - [evalScript(script:)](#evalscriptscript)
+  - [evalScript(filePath:)](#evalscriptfilepath)
+  - [callMethod(methodName:, arguments:)](#callmethodmethodname-arguments)
+  - [registerMethod(methodName:, block:)](#registermethodmethodName-block)
+  - [onException(handler:)](#onexceptionhandler)
+  - [raiseException(message:)](#raiseexceptionmessage)
+  - [setGlobal(name:, value:)](#setglobalname-value)
+  - [getGlobal(name:)](#getglobalname)
+  - [retainValue(value:)](#retainvaluevalue)
+  - [releaseValue(value:)](#releasevaluevalue)
 
 ## Summary
 
@@ -28,7 +28,7 @@ LuaScriptCore框架的核心类型之一，想要让iOS/OS X原生代码与lua�
 
 ## Constructor
 
-### init
+### init()
 
 LuaContext只带有默认构造方法，不需要传递任何参数，初始化后即可调用相关的实例方法来实现交互。
 
@@ -156,7 +156,7 @@ print("retVal = \(retVal.stringValue)")
 
 ---
 
-### registerMethod (methodName:, block:)
+### registerMethod(methodName:, block:)
 
 将一段原生层的处理逻辑注册为一个lua方法提供lua层调用。对于一些功能lua无法直接处理的（如调用手机的摄像头拍照），可以使用该方法让原生层来负责处理，并在lua层生成一个方法入口，让lua层在任何地方都可以调用。
 
