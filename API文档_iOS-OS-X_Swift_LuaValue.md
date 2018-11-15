@@ -4,36 +4,33 @@
 
 - [简介](#Summary)
 - [构造器](#Constructor)
+  - [init()](#init)
+  - [init(intValue:)](#initintvalue)
+  - [init(doubleValue:)](#initdoublevalue)
+  - [init(booleanValue:)](#initbooleanvalue)
+  - [init(stringValue:)](#initstringvalue)
+  - [init(arrayValue:)](#initarrayvalue)
+  - [init(dataValue:)](#initdatavalue)
+  - [init(dictionaryValue:)](#initdictionaryvalue)
+  - [init(pointerValue:)](#initpointervalue)
+  - [init(functionValue:)](#initfunctionvalue)
+  - [init(tupleValue:)](#inittuplevalue)
+  - [init(typeValue:)](#inittypevalue)
+  - [init(objectValue:)](#initobjectvalue)
 - [属性](#Properties)
-  - [valueType](#valuetype)
-- [类方法](#Class-Methods)
-  - [nilValue](#nilvalue)
-  - [numberValue:](#numbervalue)
-  - [booleanValue:](#booleanvalue)
-  - [stringValue:](#stringvalue)
-  - [integerValue:](#integervalue)
-  - [arrayValue:](#arrayvalue)
-  - [dictionaryValue:](#dictionaryvalue)
-  - [dataValue:](#datavalue)
-  - [pointerValue:](#pointervalue)
-  - [functionValue:](#functionvalue)
-  - [tupleValue:](#tuplevalue)
-  - [typeValue:](#typevalue)
-  - [objectValue:](#objectvalue)
-- [实例方法](#Instance-methods)
-  - [toObject](#toobject)
-  - [toString](#tostring)
-  - [toNumber](#tonumber)
-  - [toInteger](#tointeger)
-  - [toDouble](#todouble)
-  - [toBoolean](#toboolean)
-  - [toData](#todata)
-  - [toArray](#toarray)
-  - [toDictionary](#todictionary)
-  - [toPointer](#topointer)
-  - [toFunction](#tofunction)
-  - [toTuple](#totuple)
-  - [toType](#totype)
+  - [type](#type)
+  - [intValue](#intvalue)
+  - [doubleValue](#doublevalue)
+  - [booleanValue](#booleanvalue)
+  - [stringValue](#stringvalue)
+  - [arrayValue](#arrayvalue)
+  - [dictionaryValue](#dictionaryvalue)
+  - [objectValue](#objectvalue)
+  - [dataValue](#datavalue)
+  - [functionValue](#functionvalue)
+  - [pointerValue](#pointervalue)
+  - [typeValue](#typevalue)
+  - [tupleValue](#tuplevalue)
 
 ## Summary
 
@@ -416,26 +413,27 @@ init(objectValue : AnyObject)
 
 `Double`
 
+---
 
-## Instance Methods
+### booleanValue
 
-### toObject
+将包含的值转换为布尔值并返回，有以下几种情况:
 
-将包含的值转换为对象并返回。这种方式可以获取`LSCValue`所包含的值，在不关心值类型的情况下可以使用。
+1. 为数值类型时，当数值为0则转换为`true`，否则为`false`
+2. 为字符串类型时，当字符串内容为不为零的数值字符串,"YES","true"时为`true`，其他的为`false`
+3. 非上述两种类型时，如果值不为`nil`则为`true`，否则为`false`
 
-###### 声明
+###### 权限
 
-```objc
-- (id)toObject;
-```
+只读
 
-###### 返回
+###### 类型
 
-转换后的对象
+`Bool`
 
 ---
 
-### toString
+### stringValue
 
 将包含的值转换为字符串并返回。有以下几种情况：
 
@@ -444,99 +442,59 @@ init(objectValue : AnyObject)
 3. 为指针类型，返回指针的地址字符串
 4. 为对象类型，返回对象`description`信息
 
-###### 声明
+###### 权限
 
-```objc
-- (NSString *)toString;
-```
+只读
 
-###### 返回值
+###### 类型
 
-转换后的字符串
+`String`
 
 ---
 
-### toNumber
+### arrayValue
 
-将包含的值转换为数值并返回。有以下几种情况：
+返回包含的数组对象。如果非数组类型`LSCValue`对象，则返回`nil`。
 
-1. 为数值类型，直接转换
-2. 为字符串类型，当只包含数字内容，则直接转换，否则为0
-3. 为对象或指针类型，返回对象或指针的地址值。
+###### 权限
 
-###### 声明
+只读
 
-```objc
-- (NSNumber *)toNumber;
-```
+###### 类型
 
-###### 返回值
-
-转换后的数值
+`Array<Any>`
 
 ---
 
-### toInteger
+### dictionaryValue
 
-将包含的值转换为整型值并返回，有以下几种情况：
+返回包含的字典对象。如果非字典类型`LSCValue`对象，则返回`nil`。
 
-1. 为数值类型，直接转换
-2. 为字符串类型，当只包含数字内容，则直接转换，否则为0
-3. 为对象或指针类型，返回对象或指针的地址值。
+###### 权限
 
-###### 声明
+只读
 
-```objc
-- (NSInteger)toInteger;
-```
+###### 类型
 
-###### 返回值
-
-转换后的整型值
+`Dictionary<AnyHashable , Any>`
 
 ---
 
-### toDouble
+### objectValue
 
-将包含的值转换为浮点数并返回，有以下几种情况：
+将包含的值转换为对象并返回。这种方式可以获取`LuaValue`所包含的值，在不关心值类型的情况下可以使用。
 
-1. 为数值类型，直接转换
-2. 为字符串类型，当只包含数字内容，则直接转换，否则为0
-3. 为对象或指针类型，返回对象或指针的地址值。
+###### 权限
 
-###### 声明
+只读
 
-```objc
-- (double)toDouble;
-```
+###### 类型
 
-###### 返回值
-
-转换后的浮点数
+`Any`
 
 ---
 
-### toBoolean
-
-将包含的值转换为布尔值并返回，有以下几种情况:
-
-1. 为数值类型时，当数值为0则转换为`NO`，否则为`YES`
-2. 为字符串类型时，当字符串内容为不为零的数值字符串,"YES","true"时为`YES`，其他的为`NO`
-3. 非上述两种类型时，如果值不为`nil`则为`YES`，否则为`NO`
-
-###### 声明
-
-```objc
-- (BOOL)toBoolean;
-```
-
-###### 返回值
-
-转换后的布尔值
-
----
-
-### toData
+### dataValue
 
 将包含的值转换为二进制数据并返回。有以下几种情况:
 
@@ -544,108 +502,66 @@ init(objectValue : AnyObject)
 2. 为字符串类型，转换为UTF8编码的二进制数据
 3. 非上述类型，返回`nil`
 
-###### 声明
+###### 权限
 
-```objc
-- (NSData *)toData;
-```
+只读
 
-###### 返回值
+###### 类型
 
-转换后的二进制数据。
+`Data`
 
 ---
 
-### toArray
+### functionValue
 
-返回包含的数组对象。如果非数组类型`LSCValue`对象，则返回`nil`。
+返回包含的lua方法，如果非lua方法类型的`LuaValue`对象，则返回`nil`。
 
-###### 声明
+###### 权限
 
-```objc
-- (NSArray *)toArray
-```
+只读
 
-###### 返回值
+###### 类型
 
-数组对象
+`LuaFunction`
 
 ---
 
-### toDictionary
+### pointerValue
 
-返回包含的字典对象。如果非字典类型`LSCValue`对象，则返回`nil`。
+将包含的值转换为指针并返回。如果是指针类型`LuaValue`对象则直接返回，否则返回值的指针地址并封装为`LuaPointer`返回。
 
-###### 声明
+###### 权限
 
-```objc
-- (NSDictionary *)toDictionary;
-```
+只读
 
-###### 返回值
+###### 类型
 
-字典对象
+`LuaPointer`
 
 ---
 
-### toPointer
+### typeValue
 
-将包含的值转换为指针并返回。如果是指针类型`LSCValue`对象则直接返回，否则返回值的指针地址并封装为`LSCPointer`返回。
+返回包含的导出类型，如果非导出类型的`LuaValue`对象，则返回`nil`。
 
-###### 声明
+###### 权限
 
-```objc
-- (LSCPointer *)toPointer;
-```
+只读
 
-###### 返回值
+###### 类型
 
-转换后的指针对象。
+`LuaExportTypeDescriptor`
 
 ---
 
-### toFunction
+### tupleValue
 
-返回包含的lua方法，如果非lua方法类型的`LSCValue`对象，则返回`nil`。
+返回包含的元组，如果非元组类型的`LuaValue`对象，则返回`nil`。
 
-###### 声明
+###### 权限
 
-```objc
-- (LSCFunction *)toFunction;
-```
+只读
 
-###### 返回值
+###### 类型
 
-lua方法对象
-
----
-
-### toTuple
-
-返回包含的元组，如果非元组类型的`LSCValue`对象，则返回`nil`。
-
-###### 声明
-
-```objc
-- (LSCTuple *)toTuple;
-```
-
-###### 返回值
-
-元组
-
----
-
-### toType
-
-返回包含的导出类型，如果非导出类型的`LSCValue`对象，则返回`nil`。
-
-###### 声明
-
-```objc
-- (LSCExportTypeDescriptor *)toType;
-```
-
-###### 返回值
-
-导出类型
+`LuaTuple`
