@@ -6,7 +6,7 @@
 - [构造器](#Constructor)
   - [LuaManagedValue(value, context)](#Luamanagedvaluevalue-context)
 - [实例方法](#Instance-methods)
-  - [source](#getSource)
+  - [getSource](#getsource)
 
 ## Summary
 
