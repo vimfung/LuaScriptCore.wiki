@@ -32,7 +32,7 @@
 
 ###### 继承
 
-`LuaValue` > `NSObject`
+`LuaValue` > `LuaBaseObject`
 
 ## Constructor
 
