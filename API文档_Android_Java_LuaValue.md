@@ -157,6 +157,51 @@ LuaValue(Boolean value);
 
 ---
 
+### LuaValue(String)
+
+创建包含字符串的`LuaValue`对象。
+
+###### 声明
+
+```java
+LuaValue(String value);
+```
+
+###### 参数
+
+- value: 字符串
+
+###### 返回值
+
+包含字符串的`LuaValue`对象实例
+
+---
+
+### LuaValue (byte[])
+
+创建包含二进制数据(`byte[]`类型)的`LuaValue`对象。lua中没有对应的二进制数据类型，通过该方法传给lua的值会转换成`string`类型进行保存。
+
+###### 声明
+
+```java
+LuaValue (byte[] value);
+```
+
+###### 参数
+
+- value: 二进制数据
+
+###### 返回值
+
+包含二进制数据的`LuaValue`对象实例
+
+###### 示例
+
+```java
+byte[] data = "Hello World".getBytes();
+LuaValue dataVal = new LuaValue(data);
+```
+
 ## Properties
 
 ### valueType
