@@ -305,52 +305,14 @@ Map<?, ?> toMap();
 
 ---
 
-### toObject
-
-将包含的值转换为对象并返回。这种方式可以获取`LSCValue`所包含的值，在不关心值类型的情况下可以使用。
-
-###### 声明
-
-```objc
-- (id)toObject;
-```
-
-###### 返回
-
-转换后的对象
-
----
-
-
-
-### toNumber
-
-将包含的值转换为数值并返回。有以下几种情况：
-
-1. 为数值类型，直接转换
-2. 为字符串类型，当只包含数字内容，则直接转换，否则为0
-3. 为对象或指针类型，返回对象或指针的地址值。
-
-###### 声明
-
-```objc
-- (NSNumber *)toNumber;
-```
-
-###### 返回值
-
-转换后的数值
-
----
-
 ### toPointer
 
-将包含的值转换为指针并返回。如果是指针类型`LSCValue`对象则直接返回，否则返回值的指针地址并封装为`LSCPointer`返回。
+将包含的值转换为指针并返回。如果是指针类型`LuaValue`对象则直接返回，否则返回值的指针地址并封装为`LuaPointer`返回。
 
 ###### 声明
 
-```objc
-- (LSCPointer *)toPointer;
+```java
+LuaPointer toPointer();
 ```
 
 ###### 返回值
@@ -361,12 +323,12 @@ Map<?, ?> toMap();
 
 ### toFunction
 
-返回包含的lua方法，如果非lua方法类型的`LSCValue`对象，则返回`nil`。
+返回包含的lua方法，如果非lua方法类型的`LuaValue`对象，则返回`null`。
 
 ###### 声明
 
-```objc
-- (LSCFunction *)toFunction;
+```java
+LuaFunction toFunction();
 ```
 
 ###### 返回值
@@ -377,12 +339,12 @@ lua方法对象
 
 ### toTuple
 
-返回包含的元组，如果非元组类型的`LSCValue`对象，则返回`nil`。
+返回包含的元组，如果非元组类型的`LuaValue`对象，则返回`null`。
 
 ###### 声明
 
-```objc
-- (LSCTuple *)toTuple;
+```java
+LuaTuple toTuple();
 ```
 
 ###### 返回值
@@ -391,16 +353,16 @@ lua方法对象
 
 ---
 
-### toType
+### toObject
 
-返回包含的导出类型，如果非导出类型的`LSCValue`对象，则返回`nil`。
+将包含的值转换为对象并返回。这种方式可以获取`LuaValue`所包含的值，在不关心值类型的情况下可以使用。
 
 ###### 声明
 
-```objc
-- (LSCExportTypeDescriptor *)toType;
+```java
+Object toObject();
 ```
 
-###### 返回值
+###### 返回
 
-导出类型
+转换后的对象
