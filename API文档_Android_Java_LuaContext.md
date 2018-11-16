@@ -134,26 +134,26 @@ Log.v("lsc", retVal.toString());
 
 ---
 
-### callMethodWithName:arguments:
+### callMethod
 
-使用该方法可以在原生层让一个lua层的方法进行调用执行并返回结果，传入方法名称和参数即可。其中方法的每个参数要求封装到一个`LSCValue`对象中，并且添到一个`NSArray`类型中传入给方法，数组的元素位置表示参数的顺序（下标0的元素表示方法第一个参数，下标1表示第二个参数，如此类推）。
+使用该方法可以在原生层让一个lua层的方法进行调用执行并返回结果，传入方法名称和参数即可。其中方法的每个参数要求封装到一个`LuaValue`对象中，并且添到一个数组类型中传入给方法，数组的元素位置表示参数的顺序（下标0的元素表示方法第一个参数，下标1表示第二个参数，如此类推）。
 
-对于`registerMethodWithName:block:`注册到lua的方法，同样可以使用该方法进行调用。
+对于`registerMethod`注册到lua的方法，同样可以使用该方法进行调用。
 
 ###### 声明
 
-```objc
-- (LSCValue *)callMethodWithName:(NSString *)methodName arguments:(NSArray<LSCValue *> *)arguments;
+```java
+LuaValue callMethod(String methodName, LuaValue[] arguments);
 ```
 
 ###### 参数
 
 - methodName: 方法名称，全局方法可以直接写方法名，如果是某个对象/`Table`中的方法可以使用`xxx:methodName`或`xxx.methodName`方式传入（其中`xxx`为对象/`Table`的名称）。
-- arguments: 参数列表，所需参数先封装成`LSCValue`对象后放入`NSArray`对象中，再统一传入方法。
+- arguments: 参数列表，所需参数先封装成`LuaValue`对象后放入到数组中，再统一传入方法。
 
 ###### 返回值
 
-方法的返回值会被封装在`LSCValue`对象中返回，开发者可以通过LSCValue来取得返回值并作后续的操作。
+方法的返回值会被封装在`LuaValue`对象中返回，开发者可以通过`LuaValue`来取得返回值并作后续的操作。
 
 ###### 示例
 
@@ -169,28 +169,33 @@ end
 
 原生层可以这样调用
 
-```objc
-NSArray<LSCValue *> *args = @[[LSCValue stringValue:@"Hello World"]];
-LSCValue *retVal = [context callMethodWithName:@"testMethod" arguments:args];
-NSLog(@"retVal = %@", [retVal toString]);
+```java
+LuaValue[] args = new LuaValue[] {new LuaValue("Hello World")};
+LuaValue retVal = this.callMethod("testMethod", args);
+Log.v("lsc", String.format("retVal = %s", retVal.toString()));
 ```
 
 ---
 
-### registerMethodWithName:block:
+### registerMethod
 
 将一段原生层的处理逻辑注册为一个lua方法提供lua层调用。对于一些功能lua无法直接处理的（如调用手机的摄像头拍照），可以使用该方法让原生层来负责处理，并在lua层生成一个方法入口，让lua层在任何地方都可以调用。
 
-其中原生处理逻辑也block形式传入给方法，其声明如下：
+其中原生处理逻辑也由`LuaMethodHandler`接口形式传入给方法，其声明如下：
 
-```objc
-typedef LSCValue* (^LSCFunctionHandler) (NSArray<LSCValue *> *arguments);
+```java
+interface LuaMethodHandler
+{
+    public LuaValue onExecute(LuaValue[] arguments);
+}
 ```
+
+其中`onExecute`方法是需要实现的处理逻辑。
 
 ###### 声明
 
-```objc
-- (void)registerMethodWithName:(NSString *)methodName block:(LSCFunctionHandler)block;
+```java
+void registerMethod(String methodName, LuaMethodHandler handler);
 ```
 
 ###### 参数
@@ -200,17 +205,18 @@ typedef LSCValue* (^LSCFunctionHandler) (NSArray<LSCValue *> *arguments);
 
 ###### 示例
 
-```objc
-[context registerMethodWithName:@"testMethod" block:^LSCValue* (NSArray<LSCValue *> *arguments) {
-
-    return [LSCValue stringValue:@"Hello World!"];
-
-}];
+```java
+context.registerMethod("testMethod", new LuaMethodHandler() {
+    @Override
+    public LuaValue onExecute(LuaValue[] arguments) {
+        return new LuaValue("Hello World!");
+    }
+});
 ```
 
 lua中可以这样调用
 
-```objc
+```lua
 local retVal = testMethod();
 print (retVal);
 ```
