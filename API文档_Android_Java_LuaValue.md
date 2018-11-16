@@ -39,13 +39,123 @@
 
 所有原生层与lua层的数据交互主要由该类型来封装和传递（对于导出类型也一样，只是在方法参数传入和返回时由`LuaContext`自动封装，不需要开发者介入）。其统一了交互中传输的数据类型，帮助开发者快速理解并对其进行使用。
 
+###### 包
+
+`cn.vimfung.luascriptcore`
+
 ###### 继承
 
-`LSCValue` > `NSObject`
+`LuaValue` > `NSObject`
 
 ## Constructor
 
-`LSCValue`不能使用构造来进行对象初始化，需要使用其提供的一系列类方法来进行对象构造。
+### LuaValue()
+
+创建包含`null`的`LuaValue`对象。在给lua传递一个`nil`值时，可以通过该方法创建对象并传给lua层。
+
+###### 声明
+
+```java
+LuaValue ();
+```
+
+###### 返回值
+
+包含`null`的`LuaValue`对象实例
+
+###### 示例
+
+下例演示在注册方法中返回`nil`到lua层
+
+```java
+context.registerMethod("testMethod", new LuaMethodHandler() {
+    @Override
+    public LuaValue onExecute(LuaValue[] arguments) {
+       return new LuaValue();
+    }
+});
+```
+---
+
+### LuaValue(Integer)
+
+创建包含整型值的`LuaValue`对象。该方法允许传入一个整型数值来初始化对象，由于lua中所有数值类型都使用`number`（浮点数）来表示，因此在传递给lua后会进行转换。
+
+###### 声明
+
+```java
+LuaValue(Integer value);
+```
+
+###### 参数
+
+- value: 整型值
+
+###### 返回值
+
+包含整型值的`LuaValue`对象实例
+
+---
+
+### LuaValue(Long)
+
+创建包含长整型值的`LuaValue`对象。该方法允许传入一个整型数值来初始化对象，由于lua中所有数值类型都使用`number`（浮点数）来表示，因此在传递给lua后会进行转换。
+
+###### 声明
+
+```java
+LuaValue(Long value);
+```
+
+###### 参数
+
+- value: 长整型值
+
+###### 返回值
+
+包含整型值的`LuaValue`对象实例
+
+---
+
+### LuaValue(Double)
+
+创建包含浮点数的`LuaValue`对象。该方法允许传入一个浮点数值来初始化对象。
+
+###### 声明
+
+```java
+LuaValue(Double value);
+```
+
+###### 参数
+
+- value: 浮点数
+
+###### 返回值
+
+包含浮点数的`LuaValue`对象实例
+
+---
+
+### LuaValue(Boolean)
+
+创建包含布尔值的`LuaValue`对象。在Java中的`true`和`false`，会分别对应lua中的`true`和`false`
+
+###### 声明
+
+```java
+LuaValue(Boolean value);
+```
+
+###### 参数
+
+- value: 布尔值`true`或`false`
+
+###### 返回值
+
+包含布尔值的`LuaValue`对象实例
+
+---
 
 ## Properties
 
