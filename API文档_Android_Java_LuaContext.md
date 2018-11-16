@@ -223,20 +223,25 @@ print (retVal);
 
 ---
 
-### onException:
+### onException
 
 在lua脚本执行过程中可能会产生一些异常，通过该方法可以对产生的异常进行捕获并处理，同时也方便在开发过程中的调试工作。
 
-该方法要求传入一个异常处理方法`LSCExceptionHandler`，其声明如下：
+该方法要求传入一个异常处理类型`LuaExceptionHandler`，其声明如下：
 
-```objc
-typedef void (^LSCExceptionHandler) (NSString *message);
+```java
+interface LuaExceptionHandler
+{
+    public void onException(String message);
+}
 ```
+
+其中接口中的`onException`为处理异常处理方法。
 
 ###### 声明
 
-```objc
-- (void)onException:(LSCExceptionHandler)handler;
+```java
+void onException (LuaExceptionHandler handler);
 ```
 
 ###### 参数
@@ -247,24 +252,25 @@ typedef void (^LSCExceptionHandler) (NSString *message);
 
 下例是将lua中的异常输出到日志中进行查看，这样可以方便开发中的调试工作。
 
-```objc
-[context onException:^(NSString *message) {
-
-    NSLog(@"lua exception = %@", message);
-
-}];
+```java
+context.onException(new LuaExceptionHandler() {
+    @Override
+    public void onException(String message) {
+        Log.v("lsc", String.format("lua exception = %s", message));
+    }
+});
 ```
 
 ---
 
-### raiseExceptionWithMessage:
+### raiseException
 
 在lua层调用一个原生方法时，如果lua传入参数不符合规则或者在方法处理过程中出现一些错误，则不能让lua脚本继续向下执行，可以使用该方法来抛出一个lua的异常，让lua中断执行。需要注意的是，在抛出lua异常同时，该方法也会抛出一个原生异常，所以需要原生代码使用`try-catch`来进行异常捕获。
 
 ###### 声明
 
-```objc
-- (void)raiseExceptionWithMessage:(NSString *)message;
+```java
+void raiseException (String message) throws Error;
 ```
 
 ###### 参数
@@ -275,24 +281,27 @@ typedef void (^LSCExceptionHandler) (NSString *message);
 
 下例通过在注册lua方法中判断lua是否有传入一个字符串参数给原生，如果没有则抛出异常。
 
-```objc
-[context registerMethodWithName:@"testMethod" block:^LSCValue* (NSArray<LSCValue *> *arguments) {
-
-    @try 
-    {
-        if (arguments.count == 0 || arguments[0].valueType != LSCValueTypeString)
+```java
+this.registerMethod("testMethod", new LuaMethodHandler() {
+    @Override
+    public LuaValue onExecute(LuaValue[] arguments) {
+                
+        try 
         {
-            [context raiseExceptionWithMessage:@"argument invalid"];
+            if (arguments.length == 0 || arguments[0].valueType() != LuaValueType.String)
+            {
+                raiseException("argument invalid");
+            }
+                    
+            String msg = arguments[0].toString();
+            return new LuaValue(String.format("say: %s", msg));
         }
-
-        NSString *msg = [arguments[0] toString];
-        return [LSCValue stringValue:[NSString stringWithFormat:@"say: %@", msg]];
+        catch (Exception ex)
+        {
+            return null;
+        }
     }
-    @catch (NSException *exp)
-    {
-        return nil;
-    }
-}];
+});
 ```
 
 ---
