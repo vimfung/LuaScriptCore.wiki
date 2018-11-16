@@ -4,9 +4,9 @@
 
 - [简介](#Summary)
 - [构造器](#Constructor)
-  - [initWithValue:context:](#initwithvaluecontext)
-- [属性](#Properties)
-  - [source](#source)
+  - [LuaManagedValue(value, context)](#Luamanagedvaluevalue-context)
+- [实例方法](#Instance-methods)
+  - [source](#getSource)
 
 ## Summary
 
@@ -41,12 +41,18 @@ LuaManagedValue(LuaValue value, LuaContext context);
 
 新创建的`LuaManagedValue`对象
 
-## Properties
+## Instance Methods
 
-### source
+### getSource
 
-被引用的值对象。`LSCManagedValue`不是直接对原始值进行管理，而是对封装原始值的`LSCValue`对象进行管理。可以通过这个属性来获取到原始的值。
+获取被引用的值对象。`LuaManagedValue`不是直接对原始值进行管理，而是对封装原始值的`LuaValue`对象进行管理。可以通过这个属性来获取到原始的值。
 
-###### 类型
+###### 声明
 
-[`LSCValue`](https://github.com/vimfung/LuaScriptCore/wiki/API文档_iOS-OS-X_Objective-C_LSCValue)
+```java
+LuaValue getSource();
+```
+
+###### 返回值
+
+被引用的值对象
