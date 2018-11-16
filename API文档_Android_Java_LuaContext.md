@@ -282,7 +282,7 @@ void raiseException (String message) throws Error;
 下例通过在注册lua方法中判断lua是否有传入一个字符串参数给原生，如果没有则抛出异常。
 
 ```java
-this.registerMethod("testMethod", new LuaMethodHandler() {
+context.registerMethod("testMethod", new LuaMethodHandler() {
     @Override
     public LuaValue onExecute(LuaValue[] arguments) {
                 
@@ -306,14 +306,14 @@ this.registerMethod("testMethod", new LuaMethodHandler() {
 
 ---
 
-### setGlobalWithValue:forName:
+### setGlobal
 
-为lua层的某个全局变量赋值，如果指定变量名称不存在则创建变量，如果存在则覆盖变量原有值。其中变量的值需要先封装到`LSCValue`中再传给方法。
+为lua层的某个全局变量赋值，如果指定变量名称不存在则创建变量，如果存在则覆盖变量原有值。其中变量的值需要先封装到`LuaValue`中再传给方法。
 
 ###### 声明
 
-```objc
-- (void)setGlobalWithValue:(LSCValue *)value forName:(NSString *)name;
+```java
+void setGlobal(String name, LuaValue value);
 ```
 
 ###### 参数
@@ -325,27 +325,27 @@ this.registerMethod("testMethod", new LuaMethodHandler() {
 
 在原生层中为lua的`msg`全局变量赋值
 
-```objc
-LSCValue *value = [LSCValue stringValue:@"Hello World"];
-[context setGlobalWithValue:value forName:@"msg"];
+```java
+LuaValue value = new LuaValue("Hello World");
+context.setGlobal("msg", value);
 ```
 
 lua层中就可以对`msg`变量进行使用
 
-```objc
+```lua
 print(msg);  -- 输出Hello World
 ```
 
 ---
 
-### getGlobalForName:
+### getGlobal
 
-通过变量名称来获取lua层中全局变量的值。返回值会封装在`LSCValue`对象中返回给原生层。
+通过变量名称来获取lua层中全局变量的值。返回值会封装在`LuaValue`对象中返回给原生层。
 
 ###### 声明
 
-```objc
-- (LSCValue *)getGlobalForName:(NSString *)name;
+```java
+LuaValue getGlobal(String name);
 ```
 
 ###### 参数
@@ -354,31 +354,31 @@ print(msg);  -- 输出Hello World
 
 ###### 返回值
 
-封装成`LSCValue`对象返回全局变量的值。
+封装成`LuaValue`对象返回全局变量的值。
 
 ###### 示例
 
 下面例子演示获取lua中的全局变量`msg`并打印
 
 ```objc
-LSCValue *value = [context getGlobalForName:@"msg"];
-NSLog(@"value = %@", [value toString]);
+LuaValue value = this.getGlobal("msg");
+Log.v("lsc", String.format("value = %s", value.toString()));
 ```
 
 ---
 
-### retainValue:
+### retainValue
 
-用于保留lua层变量的引用，延长其生命周期。在一般情况下，lua和原生两层变量有着不同且独立的内存管理方式，因此为了避免在原生层操作lua层变量时，lua层已对变量进行内存释放所带来的异常，就要使用该方法来保留lua层对变量的引用，直到原生层调用`releaseValue:`方法后进行释放。最常见的情况是原生层引用lua层以`local`声明的`function`来进行回调。
+用于保留lua层变量的引用，延长其生命周期。在一般情况下，lua和原生两层变量有着不同且独立的内存管理方式，因此为了避免在原生层操作lua层变量时，lua层已对变量进行内存释放所带来的异常，就要使用该方法来保留lua层对变量的引用，直到原生层调用`releaseValue`方法后进行释放。最常见的情况是原生层引用lua层以`local`声明的`function`来进行回调。
 
-记得注意的是，调用该方法引用变量，会以引用次数来维护该变量的生命周期，即调用了多少次`retainValue:`方法，就需要对应次数的`releaseValue:`方法才能对变量进行内存释放。同时，被引用的是lua的变量而非传入的`LSCValue`对象，所以不同的`LSCValue`对象封装相同的变量，其引用次数会累计在同一个变量上。
+记得注意的是，调用该方法引用变量，会以引用次数来维护该变量的生命周期，即调用了多少次`retainValue`方法，就需要对应次数的`releaseValue`方法才能对变量进行内存释放。同时，被引用的是lua的变量而非传入的`LuaValue`对象，所以不同的`LuaValue`对象封装相同的变量，其引用次数会累计在同一个变量上。
 
 该方法只适用于`function`、`table`、`userdata`以及导出类型对象实例。
 
 ###### 声明
 
-```objc
-- (void)retainValue:(LSCValue *)value;
+```java
+void retainValue(LuaValue value);
 ```
 
 ###### 参数
@@ -389,31 +389,33 @@ NSLog(@"value = %@", [value toString]);
 
 下例演示对lua传入的function对象进行引用
 
-```objc
+```java
 
-[context registerMethodWithName:@"testMethod" block:^LSCValue* (NSArray<LSCValue *> *arguments) {
-
-    
-    if (arguments.count > 0 && arguments[0].valueType == LSCValueTypeFunction)
-    {
-        [context retainValue:arguments[0]];
+context.registerMethod("testMethod", new LuaMethodHandler() {
+    @Override
+    public LuaValue onExecute(LuaValue[] arguments) {
+                
+        if (arguments.length > 0 && arguments[0].valueType() == LuaValueType.Function)
+        {
+            context.retainValue(arguments[0]);
+        }
+                
+        return new LuaValue();
     }
-
-    return [LSCValue nilValue];
-}];
+});
 
 ```
 
 ---
 
-### releaseValue:
+### releaseValue
 
-与`retainValue:`方法相对应，用于释放被引用的lua变量。每次调用都会使变量的引用次数减1，直到引用次数为0时，对象被释放。
+与`retainValue`方法相对应，用于释放被引用的lua变量。每次调用都会使变量的引用次数减1，直到引用次数为0时，对象被释放。
 
 ###### 声明
 
-```objc
-- (void)releaseValue:(LSCValue *)value;
+```java
+void releaseValue(LuaValue value);
 ```
 
 ###### 参数
