@@ -77,130 +77,35 @@ context.registerMethod("testMethod", new LuaMethodHandler() {
 ```
 ---
 
-### LuaValue(Integer)
+### LuaValue (value)
 
-创建包含整型值的`LuaValue`对象。该方法允许传入一个整型数值来初始化对象，由于lua中所有数值类型都使用`number`（浮点数）来表示，因此在传递给lua后会进行转换。
-
-###### 声明
-
-```java
-LuaValue(Integer value);
-```
-
-###### 参数
-
-- value: 整型值
-
-###### 返回值
-
-包含整型值的`LuaValue`对象实例
-
----
-
-### LuaValue(Long)
-
-创建包含长整型值的`LuaValue`对象。该方法允许传入一个整型数值来初始化对象，由于lua中所有数值类型都使用`number`（浮点数）来表示，因此在传递给lua后会进行转换。
+创建包含某种类型数据(包含整型、浮点型、布尔型、字符串、二进制数组、数组、字典、`LuaPointer`、`LuaFunction`、`LuaTuple`等)的`LuaValue`对象。其中lua中整型会以`number`表示，同时也没有对应的二进制数据类型，会转换成`string`类型存储。
 
 ###### 声明
 
 ```java
-LuaValue(Long value);
-```
-
-###### 参数
-
-- value: 长整型值
-
-###### 返回值
-
-包含整型值的`LuaValue`对象实例
-
----
-
-### LuaValue(Double)
-
-创建包含浮点数的`LuaValue`对象。该方法允许传入一个浮点数值来初始化对象。
-
-###### 声明
-
-```java
-LuaValue(Double value);
-```
-
-###### 参数
-
-- value: 浮点数
-
-###### 返回值
-
-包含浮点数的`LuaValue`对象实例
-
----
-
-### LuaValue(Boolean)
-
-创建包含布尔值的`LuaValue`对象。在Java中的`true`和`false`，会分别对应lua中的`true`和`false`
-
-###### 声明
-
-```java
-LuaValue(Boolean value);
-```
-
-###### 参数
-
-- value: 布尔值`true`或`false`
-
-###### 返回值
-
-包含布尔值的`LuaValue`对象实例
-
----
-
-### LuaValue(String)
-
-创建包含字符串的`LuaValue`对象。
-
-###### 声明
-
-```java
-LuaValue(String value);
-```
-
-###### 参数
-
-- value: 字符串
-
-###### 返回值
-
-包含字符串的`LuaValue`对象实例
-
----
-
-### LuaValue (byte[])
-
-创建包含二进制数据(`byte[]`类型)的`LuaValue`对象。lua中没有对应的二进制数据类型，通过该方法传给lua的值会转换成`string`类型进行保存。
-
-###### 声明
-
-```java
+LuaValue (Integer value);
+LuaValue (Long value);
+LuaValue (Double value);
+LuaValue (Boolean value);
+LuaValue (String value);
 LuaValue (byte[] value);
+LuaValue (Byte[] value);
+LuaValue (List<?> value);
+LuaValue (Map<?, ?> value);
+LuaValue (LuaPointer value);
+LuaValue (LuaFunction value);
+LuaValue (LuaTuple value);
+LuaValue (Object value);
 ```
 
 ###### 参数
 
-- value: 二进制数据
+- value: 任意数据类型
 
 ###### 返回值
 
-包含二进制数据的`LuaValue`对象实例
-
-###### 示例
-
-```java
-byte[] data = "Hello World".getBytes();
-LuaValue dataVal = new LuaValue(data);
-```
+新创建的`LuaValue`对象实例
 
 ## Properties
 
