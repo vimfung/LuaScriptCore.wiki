@@ -8,3 +8,4 @@
 - [LuaTuple](https://github.com/vimfung/LuaScriptCore/wiki/API%E6%96%87%E6%A1%A3_Unity3D_CS_LuaTuple)
 - [LuaExportType](https://github.com/vimfung/LuaScriptCore/wiki/API%E6%96%87%E6%A1%A3_Unity3D_CS_LuaExportType)
 - [LuaExclude](https://github.com/vimfung/LuaScriptCore/wiki/API%E6%96%87%E6%A1%A3_Unity3D_CS_LuaExclude)
+- [LuaBaseObject](https://github.com/vimfung/LuaScriptCore/wiki/API%E6%96%87%E6%A1%A3_Unity3D_CS_LuaBaseObject)
