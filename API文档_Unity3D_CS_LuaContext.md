@@ -307,20 +307,20 @@ context.registerMethod ("testReturnTuple", (arguments) => {
 
 ###### 声明
 
-```java
-void setGlobal(String name, LuaValue value);
+```csharp
+void setGlobal(string name, LuaValue value);
 ```
 
 ###### 参数
 
-- value: 变量的值
 - name: 变量名称
+- value: 变量的值
 
 ###### 示例
 
 在原生层中为lua的`msg`全局变量赋值
 
-```java
+```csharp
 LuaValue value = new LuaValue("Hello World");
 context.setGlobal("msg", value);
 ```
@@ -339,8 +339,8 @@ print(msg);  -- 输出Hello World
 
 ###### 声明
 
-```java
-LuaValue getGlobal(String name);
+```csharp
+LuaValue getGlobal(string name);
 ```
 
 ###### 参数
@@ -355,9 +355,9 @@ LuaValue getGlobal(String name);
 
 下面例子演示获取lua中的全局变量`msg`并打印
 
-```objc
-LuaValue value = this.getGlobal("msg");
-Log.v("lsc", String.format("value = %s", value.toString()));
+```csharp
+LuaValue value = context.getGlobal("msg");
+Debug.LogFormat("value = {0}", value.toString());
 ```
 
 ---
