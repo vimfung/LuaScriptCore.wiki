@@ -4,8 +4,9 @@
 
 - [简介](#Summary)
 - [构造器](#Constructor)
+  - [LuaContext()](Luacontext-1)
 - [类方法](#Class-methods)
-  - [create](#create)
+  - [currentContext](#currentcontext)
 - [实例方法](#Instance-methods)
   - [addSearchPath](#addsearchpath)
   - [evalScript](#evalscript)
