@@ -4,9 +4,9 @@
 
 - [简介](#Summary)
 - [构造器](#Constructor)
-  - [LuaManagedValue(value, context)](#Luamanagedvaluevalue-context)
-- [实例方法](#Instance-methods)
-  - [getSource](#getsource)
+  - [LuaManagedValue(value, context)](#Luamanagedvalue-value-context)
+- [属性](#Properties)
+  - [source](#source)
 
 ## Summary
 
