@@ -4,7 +4,7 @@
 
 - [简介](#Summary)
 - [构造器](#Constructor)
-  - [LuaTuple()](#LuaTuple1)
+  - [LuaTuple()](#Luatuple-1)
 - [实例方法](#Instance-methods)
   - [count](#count)
   - [addReturnValue](#addreturnvalue)
