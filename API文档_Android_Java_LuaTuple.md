@@ -4,10 +4,11 @@
 
 - [简介](#Summary)
 - [构造器](#Constructor)
-  - [init](#init)
+  - [LuaTuple()](#LuaTuple1)
 - [实例方法](#Instance-methods)
-  - [addReturnValue:](#addreturnvalue)
-  - [returnValueForIndex:](#returnvalueforindex)
+  - [count](#count)
+  - [addReturnValue](#addreturnvalue)
+  - [getReturnValueByIndex](#getreturnvaluebyindex)
 
 ## Summary
 
