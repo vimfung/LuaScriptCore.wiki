@@ -10,6 +10,10 @@
 
 LuaScriptCore框架的根类，所有框架对象都继承于它。该类型与JNI环境关联，在JNI会有对应的类型与Java层中对象相对应，在Java对象被释放时可以及时通知JNI层进行对象的释放。
 
+###### 包
+
+`cn.vimfung.luascriptcore`
+
 ###### 继承
 
 `LuaBaseObject` > `Object`
