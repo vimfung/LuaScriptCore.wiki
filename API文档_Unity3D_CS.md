@@ -7,7 +7,4 @@
 - [LuaPointer](https://github.com/vimfung/LuaScriptCore/wiki/API%E6%96%87%E6%A1%A3_Unity3D_CS_LuaPointer)
 - [LuaTuple](https://github.com/vimfung/LuaScriptCore/wiki/API%E6%96%87%E6%A1%A3_Unity3D_CS_LuaTuple)
 - [LuaExportType](https://github.com/vimfung/LuaScriptCore/wiki/API%E6%96%87%E6%A1%A3_Unity3D_CS_LuaExportType)
-- [LuaExportTypeAnnotation](https://github.com/vimfung/LuaScriptCore/wiki/API%E6%96%87%E6%A1%A3_Unity3D_CS_LuaExportTypeAnnotation)
-- [LuaExportTypeDescriptor](https://github.com/vimfung/LuaScriptCore/wiki/API%E6%96%87%E6%A1%A3_Unity3D_CS_LuaExportTypeDescriptor)
-- [LuaExportMethodDescriptor](https://github.com/vimfung/LuaScriptCore/wiki/API%E6%96%87%E6%A1%A3_Unity3D_CS_LuaExportMethodDescriptor)
-- [LuaExportPropertyDescriptor](https://github.com/vimfung/LuaScriptCore/wiki/API%E6%96%87%E6%A1%A3_Unity3D_CS_LuaExportPropertyDescriptor)
+- [LuaExclude](https://github.com/vimfung/LuaScriptCore/wiki/API%E6%96%87%E6%A1%A3_Unity3D_CS_LuaExclude)
