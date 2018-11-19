@@ -279,7 +279,7 @@ void raiseException(string message);
 
 ```csharp
 
-context.registerMethod ("testReturnTuple", (arguments) => {
+context.registerMethod ("testMethod", (arguments) => {
 
     try
     {
@@ -372,7 +372,7 @@ Debug.LogFormat("value = {0}", value.toString());
 
 ###### 声明
 
-```java
+```csharp
 void retainValue(LuaValue value);
 ```
 
@@ -384,19 +384,18 @@ void retainValue(LuaValue value);
 
 下例演示对lua传入的function对象进行引用
 
-```java
+```csharp
 
-context.registerMethod("testMethod", new LuaMethodHandler() {
-    @Override
-    public LuaValue onExecute(LuaValue[] arguments) {
-                
-        if (arguments.length > 0 && arguments[0].valueType() == LuaValueType.Function)
-        {
-            context.retainValue(arguments[0]);
-        }
-                
-        return new LuaValue();
-    }
+context.registerMethod ("testMethod", (arguments) => {
+
+
+    if (arguments.Count > 0 && arguments[0].type == LuaValueType.Function)
+    {
+        context.retainValue(arguments[0]);
+    }	
+    
+    return new LuaValue();				
+		
 });
 
 ```
@@ -409,7 +408,7 @@ context.registerMethod("testMethod", new LuaMethodHandler() {
 
 ###### 声明
 
-```java
+```csharp
 void releaseValue(LuaValue value);
 ```
 
