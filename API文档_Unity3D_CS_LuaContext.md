@@ -187,38 +187,32 @@ Debug.LogFormat ("retVal = {0}", retValue.toString ());
 
 ### registerMethod
 
-将一段原生层的处理逻辑注册为一个lua方法提供lua层调用。对于一些功能lua无法直接处理的（如调用手机的摄像头拍照），可以使用该方法让原生层来负责处理，并在lua层生成一个方法入口，让lua层在任何地方都可以调用。
+将一段原生层的处理逻辑注册为一个lua方法并提供lua层调用。对于一些功能lua无法直接处理的（如调用手机的摄像头拍照），可以使用该方法让原生层来负责处理，并在lua层生成一个方法入口，让lua层在任何地方都可以调用。
 
-其中原生处理逻辑也由`LuaMethodHandler`接口形式传入给方法，其声明如下：
+其中原生处理逻辑由`LuaMethodHandler`委托形式传入给方法，其声明如下：
 
-```java
-interface LuaMethodHandler
-{
-    public LuaValue onExecute(LuaValue[] arguments);
-}
+```csharp
+delegate LuaValue LuaMethodHandler (List<LuaValue> arguments);
 ```
-
-其中`onExecute`方法是需要实现的处理逻辑。
 
 ###### 声明
 
-```java
-void registerMethod(String methodName, LuaMethodHandler handler);
+```csharp
+void registerMethod(string methodName, LuaMethodHandler handler);
 ```
 
 ###### 参数
 
 - methodName: 注册到lua层的方法名称。如果lua存在同名方法，则会被该操作覆盖之前的方法。
-- block: 方法的处理逻辑。
+- handler: 方法的处理逻辑。
 
 ###### 示例
 
-```java
-context.registerMethod("testMethod", new LuaMethodHandler() {
-    @Override
-    public LuaValue onExecute(LuaValue[] arguments) {
-        return new LuaValue("Hello World!");
-    }
+```csharp
+context.registerMethod("testMethod", (arguments) => {
+		
+    return new LuaValue("Hello World!");		
+
 });
 ```
 
@@ -235,21 +229,16 @@ print (retVal);
 
 在lua脚本执行过程中可能会产生一些异常，通过该方法可以对产生的异常进行捕获并处理，同时也方便在开发过程中的调试工作。
 
-该方法要求传入一个异常处理类型`LuaExceptionHandler`，其声明如下：
+该方法要求传入一个异常处理委托`LuaExceptionHandler`，其声明如下：
 
-```java
-interface LuaExceptionHandler
-{
-    public void onException(String message);
-}
+```csharp
+delegate void LuaExceptionHandler(string errMessage);
 ```
-
-其中接口中的`onException`为处理异常处理方法。
 
 ###### 声明
 
-```java
-void onException (LuaExceptionHandler handler);
+```csharp
+void onException(LuaExceptionHandler handler);
 ```
 
 ###### 参数
@@ -260,12 +249,11 @@ void onException (LuaExceptionHandler handler);
 
 下例是将lua中的异常输出到日志中进行查看，这样可以方便开发中的调试工作。
 
-```java
-context.onException(new LuaExceptionHandler() {
-    @Override
-    public void onException(String message) {
-        Log.v("lsc", String.format("lua exception = %s", message));
-    }
+```csharp
+context.onException((errMessage) => {
+
+    Debug.LogFormat("lua exception = {0}", errMessage);
+
 });
 ```
 
@@ -277,8 +265,8 @@ context.onException(new LuaExceptionHandler() {
 
 ###### 声明
 
-```java
-void raiseException (String message) throws Error;
+```csharp
+void raiseException(string message);
 ```
 
 ###### 参数
@@ -289,26 +277,25 @@ void raiseException (String message) throws Error;
 
 下例通过在注册lua方法中判断lua是否有传入一个字符串参数给原生，如果没有则抛出异常。
 
-```java
-context.registerMethod("testMethod", new LuaMethodHandler() {
-    @Override
-    public LuaValue onExecute(LuaValue[] arguments) {
-                
-        try 
+```csharp
+
+context.registerMethod ("testReturnTuple", (arguments) => {
+
+    try
+    {
+	if (arguments.Count == 0 || arguments[0].type != LuaValueType.String)
         {
-            if (arguments.length == 0 || arguments[0].valueType() != LuaValueType.String)
-            {
-                raiseException("argument invalid");
-            }
-                    
-            String msg = arguments[0].toString();
-            return new LuaValue(String.format("say: %s", msg));
-        }
-        catch (Exception ex)
-        {
-            return null;
-        }
+            context.raiseException("argument invalid");
+        }	
+    
+        string msg = arguments[0].toString();
+        return new LuaValue(String.format("say: %s", msg));				
     }
+    catch (Exception ex)
+    {
+	return null;					
+    }
+		
 });
 ```
 
