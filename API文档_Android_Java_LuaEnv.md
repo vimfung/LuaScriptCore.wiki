@@ -5,6 +5,7 @@
 - [简介](#Summary)
 - [构造器](#Constructor)
 - [类方法](#Class-methods)
+  - [defaultEnv](#defaultenv)
 - [实例方法](#Instance-methods)
   - [setAndroidApplicationContext](#setandroidapplicationcontext)
   - [getAndroidApplicationContext](#getandroidapplicationcontext)
