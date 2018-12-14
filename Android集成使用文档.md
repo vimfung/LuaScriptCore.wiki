@@ -30,10 +30,18 @@
 
 ## 关于重新编译的问题
 
+需要jar文件和so文件，可以按照下面步骤进行：
+
 1. 打开Android Studio，然后导入Source/Android/目录下的项目。
-2. Command + F9 重新编译目录。
-3. 编译成功后，在模块的build/intermediates/bundles/release目录可以找到一个classes.jar和jni的文件夹。
-4. 这个jar和jni目录中的so库就是LuaScriptCore的库文件。
+2. 在Terminal中输入:`./gradlew clean build`对项目进行编译
+3. 编译成功后，打开模块的build/intermediates目录，在/intermediate-jars/release目录找到一个classes.jar和在library_and_local_jars_jni/release目录中找到JNI库文件目录（按照CPU架构划分）。
+4. 这个jar文件和jni目录中的so库就是LuaScriptCore的库文件。
+
+需要aar文件，可以按照下面步骤进行：
+
+1. 打开Android Studio，然后导入Source/Android/目录下的项目。
+2. 在Terminal中输入:`./gradlew install`对项目进行编译
+3. 编译成功后，打开模块的build/outputs/arr目录可以找到对应的aar库文件。
 
 # 使用说明
 
