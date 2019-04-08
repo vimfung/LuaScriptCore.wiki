@@ -7,7 +7,7 @@
 
 ## 手动集成
 
-1. 下载[LuaScriptCore_iOS_OSX_2.3.0.zip](https://github.com/vimfung/LuaScriptCore/releases/download/2.3.0/LuaScriptCore_iOS_OSX_2.3.0.zip)
+1. 下载[LuaScriptCore_iOS_OSX_2.3.2.zip](https://github.com/vimfung/LuaScriptCore/releases/download/2.3.2/LuaScriptCore_iOS_OSX_2.3.2.zip)
 2. 解压压缩包
 3. 直接拖动目录到XCode的工程下进行导入，导入时记得勾选"Copy items if needed"。
 4. 导入成功后则可以正常使用LuaScriptCore了。
