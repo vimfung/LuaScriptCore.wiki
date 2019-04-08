@@ -1,6 +1,6 @@
 # 集成说明
 
-1. 下载[LuaScriptCore_Unity_2.3.0.unitypackage](https://github.com/vimfung/LuaScriptCore/releases/download/2.3.0/LuaScriptCore_Unity_2.3.0.unitypackage)
+1. 下载[LuaScriptCore_Unity_2.3.2.unitypackage](https://github.com/vimfung/LuaScriptCore/releases/download/2.3.2/LuaScriptCore_Unity_2.3.2.unitypackage)
 2. 直接双击“LuaScriptCore.unitypackage”文件，根据提示把包导入到Unity项目的Assets/Plugins目录中。
 4. 导入成功后则可以正常使用LuaScriptCore了。
 
