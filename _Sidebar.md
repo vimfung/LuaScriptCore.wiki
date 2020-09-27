@@ -1,5 +1,6 @@
 - [首页](https://github.com/vimfung/LuaScriptCore/wiki/)
 - 3.x
+  - [更新调整说明](https://github.com/vimfung/LuaScriptCore/wiki/LuaScriptCore-3.0-%E6%9B%B4%E6%96%B0%E8%B0%83%E6%95%B4%E8%AF%B4%E6%98%8E)
   - Objc
   - Swift
   - Java
