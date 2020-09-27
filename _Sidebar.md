@@ -21,4 +21,4 @@
     - [集成&使用](https://github.com/vimfung/LuaScriptCore/wiki/Android%E9%9B%86%E6%88%90%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3%EF%BC%88%E9%80%82%E7%94%A81.x.x%E7%89%88%E6%9C%AC%EF%BC%89)
   - Unity
     - [集成&使用](https://github.com/vimfung/LuaScriptCore/wiki/Unity3D%E9%9B%86%E6%88%90%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3%EF%BC%88%E9%80%82%E7%94%A81.x.x%E7%89%88%E6%9C%AC%EF%BC%89)
-
+- [更新历史](https://github.com/vimfung/LuaScriptCore/wiki/%E6%9B%B4%E6%96%B0%E5%8E%86%E5%8F%B2)
